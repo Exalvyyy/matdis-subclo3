@@ -1,0 +1,2672 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teori Bilangan Elementer — Materi &amp; Panduan Pengerjaan</title>
+  <meta name="description" content="Panduan belajar interaktif Teori Bilangan Elementer Bagian 1 dan Bagian 2 (FIF Telkom University): keterbagian, teorema pembagian, bilangan prima, basis b, gcd/lcm, Algoritma Euclid, Bézout, aritmetika modular, ring Z_m, dan kongruensi linier." />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .math {
+      font-family: Georgia, "Times New Roman", Cambria, serif;
+      letter-spacing: 0.01em;
+    }
+    .math var, .mvar {
+      font-family: Georgia, "Times New Roman", Cambria, serif;
+      font-style: italic;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.1;
+      margin: 0 0.2em;
+      font-size: 0.92em;
+    }
+    .frac > span:first-child {
+      border-bottom: 1px solid currentColor;
+      padding: 0 0.28em 0.08em;
+    }
+    .frac > span:last-child {
+      padding: 0.08em 0.28em 0;
+    }
+    .code-block {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      tab-size: 4;
+    }
+    .tab-scroll::-webkit-scrollbar { height: 4px; width: 4px; }
+    .tab-scroll::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 9999px;
+    }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .chev { transform: rotate(90deg); }
+    .chev { transition: transform 150ms ease; }
+    .fade-panel { animation: fadeIn 180ms ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .cayley-cell { transition: background-color 120ms ease, color 120ms ease; }
+    .cayley-hi {
+      background-color: var(--accent) !important;
+      color: var(--foreground) !important;
+      font-weight: 600;
+    }
+    .cayley-target {
+      background-color: var(--primary) !important;
+      color: var(--primary-foreground) !important;
+      font-weight: 700;
+    }
+    .cayley-inv {
+      box-shadow: inset 0 0 0 2px var(--success);
+      font-weight: 700;
+    }
+    .step-connector {
+      position: relative;
+      padding-left: 1.75rem;
+    }
+    .step-connector::before {
+      content: "";
+      position: absolute;
+      left: 0.62rem;
+      top: 1.75rem;
+      bottom: -0.5rem;
+      width: 1px;
+      background: var(--border);
+    }
+    .step-connector:last-child::before { display: none; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { opacity: 0.6; }
+    .nav-btn.active {
+      background-color: var(--accent);
+      color: var(--foreground);
+      font-weight: 600;
+    }
+    .nav-btn.active .nav-num {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-30 bg-[var(--background)]/95 backdrop-blur border-b border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="mobile-menu-btn" type="button" aria-label="Buka menu materi"
+          class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] shrink-0 hover:bg-[var(--accent)]">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="min-w-0">
+          <div class="text-sm font-semibold leading-tight truncate">Teori Bilangan Elementer</div>
+          <div class="text-xs text-[var(--muted-foreground)] leading-tight truncate hidden sm:block">Materi, Pembuktian &amp; Cara Pengerjaan · FIF Tel-U (MZI)</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div class="hidden md:flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+          <span id="progress-label" class="tabular-nums">0/8 selesai</span>
+          <div class="w-24 h-1.5 rounded-full bg-[var(--border)] overflow-hidden">
+            <div id="progress-bar" class="h-full bg-[var(--success)] transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+        <button id="open-cheatsheet-btn" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] text-xs font-medium transition-colors whitespace-nowrap">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Ringkasan Rumus</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile horizontal module strip -->
+    <div id="mobile-tabs" class="lg:hidden border-t border-[var(--border)] px-3 py-2 flex gap-1.5 overflow-x-auto tab-scroll whitespace-nowrap bg-[var(--content)]"></div>
+  </header>
+
+  <!-- Mobile Sidebar Drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-40 hidden lg:hidden">
+    <div id="mobile-drawer-backdrop" class="absolute inset-0 bg-black/40"></div>
+    <aside class="relative w-72 max-w-[85vw] h-full bg-[var(--sidebar)] border-r border-[var(--border)] flex flex-col">
+      <div class="px-4 h-14 flex items-center justify-between border-b border-[var(--border)]">
+        <span class="text-sm font-semibold">Daftar Materi</span>
+        <button id="close-drawer-btn" type="button" aria-label="Tutup menu"
+          class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-[var(--accent)] text-[var(--muted-foreground)]">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <nav id="drawer-nav" class="flex-1 overflow-y-auto p-3 space-y-4 text-xs"></nav>
+    </aside>
+  </div>
+
+  <!-- Main Shell -->
+  <div class="max-w-7xl mx-auto flex min-h-[calc(100vh-3.5rem)]">
+    <!-- Desktop Sidebar -->
+    <aside class="hidden lg:block w-72 shrink-0 border-r border-[var(--border)] bg-[var(--sidebar)]">
+      <div class="sticky top-14 max-h-[calc(100vh-3.5rem)] overflow-y-auto p-4 space-y-5">
+        <nav id="desktop-nav" class="space-y-5 text-xs"></nav>
+        <div class="pt-4 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)] space-y-1">
+          <div class="font-medium text-[var(--foreground)]">Sumber Materi</div>
+          <div>13.TBilBag1-MZI.pdf (40 hal.)</div>
+          <div>14.1.TBilBag2-MZI.pdf (62 hal.)</div>
+          <div class="pt-1">Acuan utama: K. H. Rosen, <em>Discrete Mathematics and Its Applications</em> (Ed. 8, 2019).</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Content Area -->
+    <main class="flex-1 min-w-0 px-4 sm:px-8 py-6 sm:py-8">
+      <div class="max-w-4xl mx-auto space-y-6">
+
+        <!-- ========================================================= -->
+        <!-- MODULE 0: RINGKASAN & MOTIVASI                            -->
+        <!-- ========================================================= -->
+        <section id="mod-intro" data-module="intro" class="module-panel space-y-8 fade-panel">
+          <div class="space-y-3 border-b border-[var(--border)] pb-6">
+            <div class="text-xs font-medium text-[var(--muted-foreground)] uppercase tracking-wider">Pengantar · Bagian 1, Hal. 1–8</div>
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-tight">Teori Bilangan Elementer</h1>
+            <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed max-w-2xl">
+              Pelajari konsep inti dari <strong>Bagian 1</strong> (keterbagian, teorema pembagian, bilangan prima, representasi basis <span class="mvar">b</span>) hingga <strong>Bagian 2</strong> (<span class="math">gcd</span>, <span class="math">lcm</span>, Algoritma Euclid, identitas Bézout, aritmetika modular, ring <span class="math">ℤ<sub>m</sub></span>, dan kongruensi linier) lengkap dengan <strong>cara pengerjaan bertahap</strong> dan <strong>alat hitung interaktif</strong>.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <button type="button" data-go="divisibility" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 transition-opacity">
+                Mulai Belajar dari Bab 1
+              </button>
+              <button type="button" data-go="congruence" class="px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] text-xs font-medium transition-colors">
+                Langsung ke Kongruensi Linier
+              </button>
+              <button type="button" data-go="quiz" class="px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] text-xs font-medium transition-colors">
+                Uji Pemahaman (Kuis)
+              </button>
+            </div>
+          </div>
+
+          <!-- Mengapa Penting -->
+          <div class="space-y-3">
+            <h2 class="text-lg font-semibold tracking-tight">Mengapa Perlu Belajar Teori Bilangan?</h2>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+              Dalam ilmu komputer (<em>computer science</em>), sifat-sifat bilangan bulat menjadi fondasi berbagai sistem modern:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
+                <div class="text-xs font-mono text-[var(--muted-foreground)]">01 · Simulasi &amp; Game</div>
+                <div class="text-sm font-semibold">Pseudo-Random Number (PRNG)</div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Pembangkitan bilangan acak pada komputer (mis. LCG: <span class="math">x<sub>n+1</sub> = (ax<sub>n</sub> + c) mod m</span>) bergantung pada aritmetika modular.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
+                <div class="text-xs font-mono text-[var(--muted-foreground)]">02 · Keamanan Informasi</div>
+                <div class="text-sm font-semibold">Kriptografi &amp; Diffie-Hellman</div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Protokol enkripsi (RSA) dan pertukaran kunci (Diffie-Hellman) memakai bilangan prima besar, eksponensiasi modular, dan invers modulo.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1.5">
+                <div class="text-xs font-mono text-[var(--muted-foreground)]">03 · Algoritma Bilangan Bulat</div>
+                <div class="text-sm font-semibold">FPB (<span class="math">gcd</span>) &amp; KPK (<span class="math">lcm</span>)</div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Penyederhanaan pecahan, penjadwalan periodik, hingga optimasi soal pemrograman kompetitif berbasis faktorisasi.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Competitive Programming Showcase from Slides 7-8 -->
+          <div class="space-y-3">
+            <h2 class="text-lg font-semibold tracking-tight">Contoh di Pemrograman Kompetitif (Hal. 7–8)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-sm font-semibold">Inti Sets</span>
+                  <span class="text-xs font-mono text-[var(--muted-foreground)]">IEEEXtreme</span>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                  <em>Inti set</em> dari bilangan bulat positif <span class="mvar">N</span> adalah himpunan bilangan bulat positif yang pembagi persekutuan terbesarnya dengan <span class="mvar">N</span> hanya <strong>1</strong> (relatif prima terhadap <span class="mvar">N</span>). Diminta jumlah semua bilangan tersebut dalam rentang <span class="math">[A, B]</span> modulo <span class="math">10<sup>9</sup> + 7</span> dengan <span class="math">N ≤ 10<sup>12</sup></span>.
+                </p>
+                <div class="text-xs text-[var(--foreground)] pt-1 border-t border-[var(--card-border)]">
+                  <strong>Konsep terkait:</strong> Relatif prima (<span class="math">gcd(x, N) = 1</span>), faktorisasi prima, dan aritmetika modular.
+                </div>
+              </div>
+              <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-sm font-semibold">Problem D: Factors</span>
+                  <span class="text-xs font-mono text-[var(--muted-foreground)]">ACM-ICPC World Finals 2013</span>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                  Berdasarkan Teorema Dasar Aritmetika, setiap <span class="mvar">k</span> &gt; 1 punya faktorisasi prima unik. Jika <span class="math">f(k)</span> adalah banyaknya susunan urutan berbeda dari faktor-faktor prima <span class="mvar">k</span> (mis. <span class="math">10 = 2·5 = 5·2 ⇒ f(10)=2</span>, <span class="math">20 = 2·2·5 ⇒ f(20)=3</span>), cari <span class="mvar">k</span> terkecil dengan <span class="math">f(k) = n</span>.
+                </p>
+                <div class="text-xs text-[var(--foreground)] pt-1 border-t border-[var(--card-border)]">
+                  <strong>Konsep terkait:</strong> Teorema Dasar Aritmetika &amp; permutasi berulang faktor prima.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Peta Alur Materi (SVG) -->
+          <div class="space-y-3">
+            <h2 class="text-lg font-semibold tracking-tight">Peta Alur Materi (Bagian 1 → Bagian 2)</h2>
+            <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] overflow-x-auto">
+              <svg viewBox="0 0 760 220" class="w-full min-w-[600px] h-auto" role="img" aria-label="Diagram alur keterkaitan materi teori bilangan">
+                <defs>
+                  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted-foreground)" />
+                  </marker>
+                </defs>
+                <!-- Row labels -->
+                <text x="16" y="24" font-size="12" font-weight="600" fill="var(--muted-foreground)">BAGIAN 1</text>
+                <text x="16" y="136" font-size="12" font-weight="600" fill="var(--muted-foreground)">BAGIAN 2</text>
+
+                <!-- Part 1 boxes -->
+                <g class="cursor-pointer" data-go="divisibility">
+                  <rect x="16" y="36" width="215" height="60" rx="10" fill="var(--content)" stroke="var(--border)" stroke-width="1.2"/>
+                  <text x="30" y="60" font-size="13" font-weight="600" fill="var(--foreground)">1. Keterbagian (a | b)</text>
+                  <text x="30" y="80" font-size="12" fill="var(--muted-foreground)">a = dq + r, div &amp; mod</text>
+                </g>
+                <line x1="231" y1="66" x2="269" y2="66" stroke="var(--muted-foreground)" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+                <g class="cursor-pointer" data-go="primes">
+                  <rect x="272" y="36" width="215" height="60" rx="10" fill="var(--content)" stroke="var(--border)" stroke-width="1.2"/>
+                  <text x="286" y="60" font-size="13" font-weight="600" fill="var(--foreground)">2. Bilangan Prima</text>
+                  <text x="286" y="80" font-size="12" fill="var(--muted-foreground)">Faktorisasi &amp; uji ≤ ⌊√n⌋</text>
+                </g>
+                <line x1="124" y1="96" x2="124" y2="120" stroke="var(--muted-foreground)" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <line x1="124" y1="120" x2="635" y2="120" stroke="var(--muted-foreground)" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <line x1="635" y1="120" x2="635" y2="100" stroke="var(--muted-foreground)" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+                <g class="cursor-pointer" data-go="bases">
+                  <rect x="528" y="36" width="215" height="60" rx="10" fill="var(--content)" stroke="var(--border)" stroke-width="1.2"/>
+                  <text x="542" y="60" font-size="13" font-weight="600" fill="var(--foreground)">3. Basis Bilangan (b)</text>
+                  <text x="542" y="80" font-size="12" fill="var(--muted-foreground)">Biner, Oktal, Desimal, Heks</text>
+                </g>
+
+                <!-- Vertical connector to Part 2 -->
+                <line x1="380" y1="96" x2="124" y2="146" stroke="var(--muted-foreground)" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+                <!-- Part 2 boxes -->
+                <g class="cursor-pointer" data-go="gcd">
+                  <rect x="16" y="148" width="215" height="60" rx="10" fill="var(--content)" stroke="var(--border)" stroke-width="1.2"/>
+                  <text x="30" y="172" font-size="13" font-weight="600" fill="var(--foreground)">4. gcd, lcm &amp; Euclid</text>
+                  <text x="30" y="192" font-size="12" fill="var(--muted-foreground)">Identitas Bézout: sa + tb</text>
+                </g>
+                <line x1="231" y1="178" x2="269" y2="178" stroke="var(--muted-foreground)" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+                <g class="cursor-pointer" data-go="modular">
+                  <rect x="272" y="148" width="215" height="60" rx="10" fill="var(--content)" stroke="var(--border)" stroke-width="1.2"/>
+                  <text x="286" y="172" font-size="13" font-weight="600" fill="var(--foreground)">5. Modular &amp; Ring ℤₘ</text>
+                  <text x="286" y="192" font-size="12" fill="var(--muted-foreground)">a ≡ b (mod m), tabel +ₘ ·ₘ</text>
+                </g>
+                <line x1="487" y1="178" x2="525" y2="178" stroke="var(--muted-foreground)" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+                <g class="cursor-pointer" data-go="congruence">
+                  <rect x="528" y="148" width="215" height="60" rx="10" fill="var(--content)" stroke="var(--border)" stroke-width="1.2"/>
+                  <text x="542" y="172" font-size="13" font-weight="600" fill="var(--foreground)">6. Kongruensi Linier</text>
+                  <text x="542" y="192" font-size="12" fill="var(--muted-foreground)">Invers a⁻¹ &amp; ax ≡ b (mod m)</text>
+                </g>
+              </svg>
+              <div class="text-xs text-[var(--muted-foreground)] mt-2">Klik salah satu kotak di atas untuk langsung menuju bab tersebut.</div>
+            </div>
+          </div>
+
+          <!-- Peta Materi / Checklist -->
+          <div class="space-y-3">
+            <h2 class="text-lg font-semibold tracking-tight">Daftar Bab &amp; Panduan Pengerjaan</h2>
+            <div class="divide-y divide-[var(--card-border)] border border-[var(--border)] rounded-xl bg-[var(--card)] overflow-hidden">
+              <div class="p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-medium">Bab 1 · Keterbagian &amp; Teorema Pembagian</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">Definisi <span class="math">a | b</span>, bukti sifat kombinasi linier, <span class="math">div</span>/<span class="math">mod</span> bilangan negatif, kalkulator garis bilangan.</div>
+                </div>
+                <button type="button" data-go="divisibility" class="text-xs font-medium text-[var(--link)] hover:underline shrink-0 text-left sm:text-right">Buka Bab 1 →</button>
+              </div>
+              <div class="p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-medium">Bab 2 · Bilangan Prima &amp; Uji Primalitas</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">Teorema Dasar Aritmetika, bukti batas <span class="math">⌊√n⌋</span>, perbandingan Algo 1 vs Algo 2, solusi Challenging Problem.</div>
+                </div>
+                <button type="button" data-go="primes" class="text-xs font-medium text-[var(--link)] hover:underline shrink-0 text-left sm:text-right">Buka Bab 2 →</button>
+              </div>
+              <div class="p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-medium">Bab 3 · Representasi Bilangan Basis <span class="mvar">b</span></div>
+                  <div class="text-xs text-[var(--muted-foreground)]">Konversi dua arah Biner/Oktal/Desimal/Heksadesimal, algoritma <span class="code-block">Convert(n, b)</span>, tabel 0–15.</div>
+                </div>
+                <button type="button" data-go="bases" class="text-xs font-medium text-[var(--link)] hover:underline shrink-0 text-left sm:text-right">Buka Bab 3 →</button>
+              </div>
+              <div class="p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-medium">Bab 4 · <span class="math">gcd</span>, <span class="math">lcm</span>, Algoritma Euclid &amp; Bézout</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">Tiga cara cari FPB, relatif prima sepasang-sepasang, substitusi balik Bézout, solusi CP 1 &amp; CP 2 (Toko Roti).</div>
+                </div>
+                <button type="button" data-go="gcd" class="text-xs font-medium text-[var(--link)] hover:underline shrink-0 text-left sm:text-right">Buka Bab 4 →</button>
+              </div>
+              <div class="p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-medium">Bab 5 · Aritmetika Modular &amp; Ring <span class="math">ℤ<sub>m</sub></span></div>
+                  <div class="text-xs text-[var(--muted-foreground)]">Kongruensi modulo <span class="mvar">m</span>, bukti teorema aritmetika modular, sifat Ring <span class="math">ℤ<sub>m</sub></span>, generator tabel Cayley interaktif.</div>
+                </div>
+                <button type="button" data-go="modular" class="text-xs font-medium text-[var(--link)] hover:underline shrink-0 text-left sm:text-right">Buka Bab 5 →</button>
+              </div>
+              <div class="p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-medium">Bab 6 · Invers Modulo &amp; Kongruensi Linier</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">3 metode cari invers <span class="math">a⁻¹ mod m</span>, 3 kasus solusi <span class="math">ax ≡ b (mod m)</span>, penyelesaian aljabar di Ring <span class="math">ℤ<sub>m</sub></span>, solver interaktif.</div>
+                </div>
+                <button type="button" data-go="congruence" class="text-xs font-medium text-[var(--link)] hover:underline shrink-0 text-left sm:text-right">Buka Bab 6 →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footnote / Note on Slide Corrections -->
+          <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--muted-foreground)] space-y-1.5">
+            <div class="font-semibold text-[var(--foreground)]">Catatan Akurasi Slide Asli</div>
+            <p class="leading-relaxed">
+              Seluruh materi, contoh, dan latihan diambil langsung dari kedua PDF. Ada tiga salah ketik kecil pada slide asli yang telah diperbaiki dengan catatan transparan di bab terkait: (1) Bag. 1 Hal. 37 menulis <span class="font-mono">117130</span> di teks soal padahal langkah pembagiannya memakai <span class="font-mono">177130</span>; (2) Bag. 2 Hal. 14 melewatkan angka <span class="font-mono">6</span> pada daftar kelipatan 3; (3) Bag. 2 Hal. 58 menulis <span class="font-mono">12 · 14 = 158</span> padahal seharusnya <span class="font-mono">168</span> (sisanya tetap <span class="math">3 mod 15</span>).
+            </p>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MODULE 1: KETERBAGIAN & TEOREMA PEMBAGIAN                 -->
+        <!-- ========================================================= -->
+        <section id="mod-divisibility" data-module="divisibility" class="module-panel hidden space-y-8 fade-panel">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-[var(--border)] pb-5">
+            <div class="space-y-1.5">
+              <div class="text-xs font-medium text-[var(--muted-foreground)] uppercase tracking-wider">Bagian 1 · Bab 1 · Hal. 9–19</div>
+              <h1 class="text-2xl font-bold tracking-tight">Keterbagian &amp; Teorema Pembagian</h1>
+              <p class="text-sm text-[var(--muted-foreground)]">Memahami arti <span class="math">a ∣ b</span>, sifat-sifatnya, serta cara mencari <span class="math">div</span> dan <span class="math">mod</span> secara benar (termasuk bilangan negatif).</p>
+            </div>
+            <button type="button" data-complete="divisibility" class="complete-btn shrink-0 self-start px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] text-xs font-medium transition-colors whitespace-nowrap">
+              Tandai Selesai
+            </button>
+          </div>
+
+          <!-- Definisi Keterbagian -->
+          <div class="space-y-4">
+            <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+              <div class="text-xs font-semibold uppercase tracking-wider text-[var(--link)]">Definisi · Keterbagian (Divisibility)</div>
+              <p class="text-sm leading-relaxed">
+                Misalkan <span class="math">ℤ = {…, −3, −2, −1, 0, 1, 2, 3, …}</span> dan <span class="math">ℤ<sup>+</sup> = {1, 2, 3, …}</span>. Diberikan dua bilangan bulat <span class="mvar">a</span> dan <span class="mvar">b</span> dengan <span class="math">a ≠ 0</span>:
+              </p>
+              <ol class="list-decimal list-inside space-y-2 text-sm leading-relaxed">
+                <li>Kita katakan <span class="mvar">a</span> <strong>(habis) membagi</strong> <span class="mvar">b</span>, ditulis <span class="math font-semibold">a ∣ b</span>, apabila terdapat bilangan bulat <span class="math">k ∈ ℤ</span> sehingga <span class="math font-semibold">b = k · a</span>.</li>
+                <li>Jika <span class="math">a ∣ b</span>, maka <span class="mvar">a</span> disebut <strong>faktor</strong> atau <strong>pembagi</strong> dari <span class="mvar">b</span>, dan <span class="mvar">b</span> disebut <strong>kelipatan</strong> dari <span class="mvar">a</span>.</li>
+                <li>Notasi <span class="math font-semibold">a ∤ b</span> menyatakan <span class="mvar">a</span> <strong>tidak (habis) membagi</strong> <span class="mvar">b</span>.</li>
+              </ol>
+              <div class="p-3 rounded-lg bg-[var(--content)] text-xs text-[var(--muted-foreground)] leading-relaxed">
+                <strong>Catatan Logika Predikat:</strong> Pernyataan <span class="math">a ∣ b</span> setara dengan <span class="math">∃k ∈ ℤ (k · a = b)</span>. Perhatikan posisi angkanya: <em>pembagi di sebelah kiri</em> garis tegak, <em>yang dibagi di sebelah kanan</em>. Jangan tertukar dengan pecahan <span class="math">a / b</span>!
+              </div>
+            </div>
+
+            <!-- Cara Pengerjaan Keterbagian -->
+            <div class="p-5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-3">
+              <div class="text-xs font-semibold uppercase tracking-wider text-[var(--foreground)]">Cara Pengerjaan: Memeriksa Apakah a ∣ b</div>
+              <div class="space-y-3 text-sm">
+                <div class="step-connector">
+                  <div class="absolute left-0 top-0.5 w-5 h-5 rounded-full bg-[var(--card)] border border-[var(--border)] text-xs font-mono flex items-center justify-center">1</div>
+                  <div class="font-medium">Pastikan <span class="math">a ≠ 0</span>.</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">Pembagian oleh 0 tidak terdefinisi. Sebaliknya, <span class="math">b = 0</span> boleh! (Untuk semua <span class="math">a ≠ 0</span>, selalu berlaku <span class="math">a ∣ 0</span> karena <span class="math">0 = 0 · a</span>.)</div>
+                </div>
+                <div class="step-connector">
+                  <div class="absolute left-0 top-0.5 w-5 h-5 rounded-full bg-[var(--card)] border border-[var(--border)] text-xs font-mono flex items-center justify-center">2</div>
+                  <div class="font-medium">Terjemahkan kalimat ke bentuk <span class="math">b = k · a</span> (atau hitung <span class="math">k = b / a</span>).</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">Jika soal mengatakan "<span class="mvar">b</span> kelipatan dari <span class="mvar">a</span>", artinya sama dengan "<span class="mvar">a</span> membagi <span class="mvar">b</span>".</div>
+                </div>
+                <div class="step-connector">
+                  <div class="absolute left-0 top-0.5 w-5 h-5 rounded-full bg-[var(--card)] border border-[var(--border)] text-xs font-mono flex items-center justify-center">3</div>
+                  <div class="font-medium">Periksa apakah <span class="math">k ∈ ℤ</span> (bilangan bulat, tanpa koma/pecahan).</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">Nilai <span class="mvar">k</span> boleh positif, negatif, atau nol. Jika <span class="mvar">k</span> bulat → <strong>Benar</strong> (<span class="math">a ∣ b</span>); jika pecahan → <strong>Salah</strong> (<span class="math">a ∤ b</span>).</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contoh & Latihan dari Slide -->
+            <div class="space-y-2.5">
+              <h2 class="text-base font-semibold">Contoh &amp; Latihan Slide (Hal. 11–12)</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                  <span class="font-semibold text-[var(--success)]">Benar</span> · <span class="math text-sm">2 ∣ 4</span>
+                  <div class="text-[var(--muted-foreground)] mt-0.5">Ada <span class="math">k = 2 ∈ ℤ</span> sehingga <span class="math">4 = 2 · 2</span>.</div>
+                </div>
+                <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                  <span class="font-semibold text-[var(--success)]">Benar</span> · <span class="math text-sm">4 ∣ −8</span>
+                  <div class="text-[var(--muted-foreground)] mt-0.5">Ada <span class="math">k = −2 ∈ ℤ</span> sehingga <span class="math">−8 = 4 · (−2)</span>.</div>
+                </div>
+                <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                  <span class="font-semibold text-[var(--success)]">Benar</span> · <span class="math text-sm">7 ∣ 0</span>
+                  <div class="text-[var(--muted-foreground)] mt-0.5">Ada <span class="math">k = 0 ∈ ℤ</span> sehingga <span class="math">0 = 7 · 0</span>.</div>
+                </div>
+                <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                  <span class="font-semibold text-[var(--error)]">Salah</span> · <span class="math text-sm">8 ∤ −4</span>
+                  <div class="text-[var(--muted-foreground)] mt-0.5"><span class="math">−4 / 8 = −0.5 ∉ ℤ</span>. Jangan terbalik dengan <span class="math">−4 ∣ 8</span>!</div>
+                </div>
+              </div>
+
+              <details class="rounded-xl bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+                <summary class="px-4 py-3 cursor-pointer flex items-center justify-between gap-2 text-sm font-medium hover:bg-[var(--accent)]/60">
+                  <span>Lihat Pembahasan Latihan Slide 12 (5 pernyataan)</span>
+                  <svg class="chev w-4 h-4 text-[var(--muted-foreground)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                </summary>
+                <div class="px-4 py-3 border-t border-[var(--border)] space-y-2 text-xs leading-relaxed">
+                  <div><strong>1. 6 membagi 54:</strong> <span class="text-[var(--success)] font-semibold">Benar</span>, karena terdapat <span class="math">k = 9 ∈ ℤ</span> sehingga <span class="math">6 · 9 = 54</span>.</div>
+                  <div><strong>2. −27 kelipatan dari 3:</strong> <span class="text-[var(--success)] font-semibold">Benar</span>, karena terdapat <span class="math">k = −9 ∈ ℤ</span> sehingga <span class="math">3 · (−9) = −27</span>.</div>
+                  <div><strong>3. 3 membagi 91:</strong> <span class="text-[var(--error)] font-semibold">Salah</span>, karena <span class="math">91 / 3 = 30</span><span class="frac"><span>1</span><span>3</span></span> <span class="math">∉ ℤ</span>.</div>
+                  <div><strong>4. 17 kelipatan dari −3:</strong> <span class="text-[var(--error)] font-semibold">Salah</span>, karena <span class="math">17 / (−3) = −5</span><span class="frac"><span>2</span><span>3</span></span> <span class="math">∉ ℤ</span>.</div>
+                  <div><strong>5. 4 membagi 0:</strong> <span class="text-[var(--success)] font-semibold">Benar</span>, karena terdapat <span class="math">k = 0 ∈ ℤ</span> sehingga <span class="math">4 · 0 = 0</span>.</div>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <!-- Teorema Keterbagian + Bukti -->
+          <div class="space-y-3">
+            <h2 class="text-lg font-semibold tracking-tight">Teorema Keterbagian &amp; Bukti Lengkap (Hal. 13–15)</h2>
+            <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+              <div class="text-xs font-semibold uppercase tracking-wider text-[var(--link)]">Teorema Dasar Keterbagian</div>
+              <p class="text-sm">Andaikan <span class="math">a, b, c ∈ ℤ</span> (dengan pembagi tak nol), maka:</p>
+              <ol class="list-decimal list-inside space-y-1.5 text-sm">
+                <li>Jika <span class="math">a ∣ b</span> dan <span class="math">a ∣ c</span>, maka <span class="math">a ∣ (b + c)</span>.</li>
+                <li>Jika <span class="math">a ∣ b</span>, maka <span class="math">a ∣ bd</span> untuk setiap <span class="math">d ∈ ℤ</span>.</li>
+                <li>Jika <span class="math">a ∣ b</span> dan <span class="math">b ∣ c</span>, maka <span class="math">a ∣ c</span>. <em>(Sifat transitif)</em></li>
+                <li><strong>Kombinasi Linier (Hal. 14):</strong> Jika <span class="math">a ∣ b</span> dan <span class="math">a ∣ c</span>, maka untuk setiap <span class="math">m, n ∈ ℤ</span> berlaku <span class="math font-semibold">a ∣ (mb + nc)</span>.</li>
+              </ol>
+
+              <details class="mt-2 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+                <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-medium hover:bg-[var(--accent)]/60">
+                  <span>Buka Bukti Lengkap (Latihan Hal. 13–14)</span>
+                  <svg class="chev w-3.5 h-3.5 text-[var(--muted-foreground)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                </summary>
+                <div class="px-3.5 py-3 border-t border-[var(--card-border)] space-y-2.5 text-xs leading-relaxed">
+                  <div><strong>Bukti (1):</strong> Karena <span class="math">a ∣ b</span> dan <span class="math">a ∣ c</span>, ada <span class="math">k<sub>1</sub>, k<sub>2</sub> ∈ ℤ</span> sehingga <span class="math">b = k<sub>1</sub>a</span> dan <span class="math">c = k<sub>2</sub>a</span>. Maka <span class="math">b + c = k<sub>1</sub>a + k<sub>2</sub>a = (k<sub>1</sub> + k<sub>2</sub>)a</span>. Karena <span class="math">(k<sub>1</sub> + k<sub>2</sub>) ∈ ℤ</span>, terbukti <span class="math">a ∣ (b + c)</span>.</div>
+                  <div><strong>Bukti (2):</strong> Karena <span class="math">a ∣ b</span>, ada <span class="math">k ∈ ℤ</span> sehingga <span class="math">b = ka</span>. Kalikan kedua ruas dengan <span class="mvar">d</span>: <span class="math">bd = (kd)a</span>. Karena <span class="math">kd ∈ ℤ</span>, terbukti <span class="math">a ∣ bd</span>.</div>
+                  <div><strong>Bukti (3):</strong> Karena <span class="math">a ∣ b</span> dan <span class="math">b ∣ c</span>, ada <span class="math">k<sub>1</sub>, k<sub>2</sub> ∈ ℤ</span> dengan <span class="math">b = k<sub>1</sub>a</span> dan <span class="math">c = k<sub>2</sub>b</span>. Substitusi: <span class="math">c = k<sub>2</sub>(k<sub>1</sub>a) = (k<sub>2</sub>k<sub>1</sub>)a</span>. Karena <span class="math">k<sub>2</sub>k<sub>1</sub> ∈ ℤ</span>, terbukti <span class="math">a ∣ c</span>.</div>
+                  <div><strong>Bukti (4) Kombinasi Linier:</strong> Dari <span class="math">a ∣ b</span> dan sifat (2), diperoleh <span class="math">a ∣ mb</span>. Dari <span class="math">a ∣ c</span> dan sifat (2), diperoleh <span class="math">a ∣ nc</span>. Dengan sifat (1), disimpulkan <span class="math">a ∣ (mb + nc)</span>. ∎</div>
+                </div>
+              </details>
+            </div>
+
+            <!-- Sifat Relasi -->
+            <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2 text-xs leading-relaxed">
+              <div class="font-semibold text-[var(--foreground)] text-sm">Jawaban Pertanyaan Slide 15: Apakah Relasi ∣ Bersifat Simetris?</div>
+              <ul class="space-y-1">
+                <li>• <strong>Refleksif:</strong> Ya (untuk <span class="math">a ≠ 0</span>), karena <span class="math">a = 1 · a ⇒ a ∣ a</span>.</li>
+                <li>• <strong>Transitif:</strong> Ya, karena jika <span class="math">a ∣ b</span> dan <span class="math">b ∣ c</span> maka <span class="math">a ∣ c</span>.</li>
+                <li>• <strong>Simetris?</strong> <span class="text-[var(--error)] font-semibold">Tidak.</span> Contoh penyangkal (<em>counterexample</em>): <span class="math">2 ∣ 4</span> benar (karena <span class="math">4 = 2·2</span>), tetapi <span class="math">4 ∤ 2</span> (karena tidak ada <span class="math">k ∈ ℤ</span> dengan <span class="math">2 = 4k</span>).</li>
+                <li>• <strong>Bonus:</strong> Pada <span class="math">ℤ<sup>+</sup></span>, relasi <span class="math">∣</span> bersifat <em>antisimetris</em> (jika <span class="math">a ∣ b</span> dan <span class="math">b ∣ a</span> maka <span class="math">a = b</span>), sehingga membentuk <em>partial order</em>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Teorema Pembagian -->
+          <div class="space-y-4">
+            <h2 class="text-lg font-semibold tracking-tight">Teorema Pembagian (<em>Division Theorem</em>, Hal. 16–19)</h2>
+            <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+              <div class="text-xs font-semibold uppercase tracking-wider text-[var(--link)]">Teorema Pembagian</div>
+              <p class="text-sm leading-relaxed">
+                Apabila <span class="math">a ∈ ℤ</span> dan <span class="math">d ∈ ℤ<sup>+</sup></span> (pembagi <strong>wajib positif</strong>), maka terdapat bilangan bulat <strong>unik</strong> <span class="mvar">q</span> dan <span class="mvar">r</span> yang memenuhi:
+              </p>
+              <div class="py-3 px-4 rounded-lg bg-[var(--content)] text-center math text-base sm:text-lg font-semibold">
+                a = d · q + r &nbsp;&nbsp; dengan &nbsp;&nbsp; 0 ≤ r &lt; d
+              </div>
+              <ul class="text-sm space-y-1">
+                <li>• <span class="mvar">q</span> = <strong>hasil bagi</strong> (<em>quotient</em>), dinotasikan <span class="math font-semibold">a div d</span> <span class="text-xs text-[var(--muted-foreground)]">(sama dengan <span class="math">⌊a / d⌋</span>)</span>.</li>
+                <li>• <span class="mvar">r</span> = <strong>sisa pembagian</strong> (<em>remainder</em>), dinotasikan <span class="math font-semibold">a mod d</span> <span class="text-xs text-[var(--muted-foreground)]">(<strong>selalu tak negatif!</strong>)</span>.</li>
+                <li>• <strong>Teorema (Hal. 19):</strong> <span class="math">d ∣ a ⇔ a mod d = 0</span>.</li>
+              </ul>
+            </div>
+
+            <!-- Warning Operator Pemrograman -->
+            <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+              <div class="text-sm font-semibold">Jebakan Umum: Operator Modular di Bahasa Pemrograman (Hal. 17)</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                Dalam matematika, sisa <span class="math">a mod d</span> <strong>selalu memenuhi <span class="math">0 ≤ r &lt; d</span></strong>. Namun beberapa bahasa pemrograman mengembalikan hasil negatif saat <span class="mvar">a</span> negatif:
+              </p>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs border-collapse">
+                  <thead>
+                    <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                      <th class="py-2 pr-3 font-medium">Bahasa / Sistem</th>
+                      <th class="py-2 px-3 font-medium">Operator</th>
+                      <th class="py-2 px-3 font-medium">Contoh <span class="font-mono">−11</span> oleh <span class="font-mono">3</span></th>
+                      <th class="py-2 pl-3 font-medium">Sesuai Definisi Matematika?</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[var(--card-border)]">
+                    <tr>
+                      <td class="py-2 pr-3">Matematika / Prolog / Excel / SQL / Maple</td>
+                      <td class="py-2 px-3 font-mono">mod</td>
+                      <td class="py-2 px-3 font-mono tabular-nums">1</td>
+                      <td class="py-2 pl-3 text-[var(--success)] font-medium">Ya (selalu non-negatif)</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 pr-3">Python</td>
+                      <td class="py-2 px-3 font-mono">% (dan //)</td>
+                      <td class="py-2 px-3 font-mono tabular-nums">1 (dan −4)</td>
+                      <td class="py-2 pl-3 text-[var(--success)] font-medium">Ya (floor division)</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 pr-3">C / C++ / Java / JavaScript</td>
+                      <td class="py-2 px-3 font-mono">%</td>
+                      <td class="py-2 px-3 font-mono tabular-nums">−2</td>
+                      <td class="py-2 pl-3 text-[var(--warning)] font-medium">Hati-hati! Gunakan <span class="font-mono">((a % d) + d) % d</span></td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 pr-3">Ada / Lisp</td>
+                      <td class="py-2 px-3 font-mono">rem</td>
+                      <td class="py-2 px-3 font-mono tabular-nums">−2</td>
+                      <td class="py-2 pl-3 text-[var(--warning)] font-medium">Tidak (sisa mengikuti tanda <span class="mvar">a</span>)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Cara Pengerjaan Bilangan Negatif -->
+            <div class="p-5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-3">
+              <div class="text-xs font-semibold uppercase tracking-wider">Cara Pengerjaan: Menghitung div &amp; mod untuk a Negatif</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                Contoh klasik: tentukan <span class="math">−11 div 3</span> dan <span class="math">−11 mod 3</span>.
+              </p>
+              <ol class="list-decimal list-inside text-xs space-y-1.5 leading-relaxed">
+                <li>Bagi secara biasa: <span class="math">−11 / 3 = −3.666…</span></li>
+                <li><strong>Bulatkan ke bawah (floor)</strong> ke kiri pada garis bilangan: <span class="math">q = ⌊−3.666…⌋ = −4</span> (<strong>bukan −3!</strong>).</li>
+                <li>Hitung sisa: <span class="math">r = a − d·q = −11 − 3·(−4) = −11 + 12 = 1</span>.</li>
+                <li>Cek syarat: apakah <span class="math">0 ≤ 1 &lt; 3</span>? Ya! Jadi <span class="math">−11 = 3·(−4) + 1</span>.</li>
+              </ol>
+              <div class="pt-2 border-t border-[var(--card-border)] grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)]"><strong>−22 div 3 &amp; mod 3:</strong> <span class="math">−22 = 3(−8) + 2 ⇒ q = −8, r = 2</span></div>
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)]"><strong>−97 div 4 &amp; mod 4:</strong> <span class="math">−97 = 4(−25) + 3 ⇒ q = −25, r = 3</span></div>
+              </div>
+            </div>
+
+            <!-- Kalkulator Interaktif div & mod -->
+            <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-semibold">Kalkulator Interaktif <span class="math">div</span> &amp; <span class="math">mod</span></div>
+                  <div class="text-xs text-[var(--muted-foreground)]">Masukkan sembarang <span class="mvar">a</span> (positif/negatif/nol) dan <span class="mvar">d</span> &gt; 0 untuk melihat langkah dan garis bilangannya.</div>
+                </div>
+                <div class="flex flex-wrap gap-1.5 text-xs">
+                  <button type="button" class="dm-preset px-2 py-1 rounded border border-[var(--border)] hover:bg-[var(--accent)]" data-a="-11" data-d="3">−11, 3</button>
+                  <button type="button" class="dm-preset px-2 py-1 rounded border border-[var(--border)] hover:bg-[var(--accent)]" data-a="-22" data-d="3">−22, 3</button>
+                  <button type="button" class="dm-preset px-2 py-1 rounded border border-[var(--border)] hover:bg-[var(--accent)]" data-a="-97" data-d="4">−97, 4</button>
+                  <button type="button" class="dm-preset px-2 py-1 rounded border border-[var(--border)] hover:bg-[var(--accent)]" data-a="8" data-d="17">8, 17</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 items-end">
+                <label class="text-xs space-y-1">
+                  <span class="text-[var(--muted-foreground)] font-medium">Bilangan bulat <span class="mvar">a</span></span>
+                  <input id="dm-a" type="number" value="-11" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm font-mono tabular-nums" />
+                </label>
+                <label class="text-xs space-y-1">
+                  <span class="text-[var(--muted-foreground)] font-medium">Pembagi <span class="mvar">d</span> (&gt; 0)</span>
+                  <input id="dm-d" type="number" min="1" value="3" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm font-mono tabular-nums" />
+                </label>
+                <button id="dm-calc" type="button" class="col-span-2 sm:col-span-1 px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90">
+                  Hitung &amp; Jelaskan
+                </button>
+              </div>
+              <div id="dm-output" class="space-y-3"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-4 border-t border-[var(--border)]">
+            <button type="button" data-go="intro" class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] text-xs font-medium">← Pengantar</button>
+            <button type="button" data-go="primes" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 text-xs font-medium">Bab 2: Bilangan Prima →</button>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MODULE 2: BILANGAN PRIMA & UJI PRIMALITAS                 -->
+        <!-- ========================================================= -->
+        <section id="mod-primes" data-module="primes" class="module-panel hidden space-y-8 fade-panel">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-[var(--border)] pb-5">
+            <div class="space-y-1.5">
+              <div class="text-xs font-medium text-[var(--muted-foreground)] uppercase tracking-wider">Bagian 1 · Bab 2 · Hal. 20–28</div>
+              <h1 class="text-2xl font-bold tracking-tight">Bilangan Prima &amp; Uji Primalitas</h1>
+              <p class="text-sm text-[var(--muted-foreground)]">Teorema Dasar Aritmetika, optimasi batas <span class="math">⌊√n⌋</span>, perbandingan algoritma, serta solusi <em>Challenging Problem</em>.</p>
+            </div>
+            <button type="button" data-complete="primes" class="complete-btn shrink-0 self-start px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] text-xs font-medium transition-colors whitespace-nowrap">
+              Tandai Selesai
+            </button>
+          </div>
+
+          <!-- Definisi & TDA -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-[var(--link)]">Definisi · Prima &amp; Komposit</div>
+              <p class="text-sm leading-relaxed">
+                Bilangan bulat positif <span class="math font-semibold">p &gt; 1</span> disebut <strong>prima</strong> jika tepat memiliki dua pembagi positif, yaitu <span class="math">1</span> dan <span class="mvar">p</span>.
+              </p>
+              <p class="text-sm leading-relaxed">
+                Bilangan bulat positif &gt; 1 yang bukan prima disebut <strong>komposit</strong>.
+              </p>
+              <div class="text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--card-border)]">
+                <strong>Ingat:</strong> Angka <strong>1 bukan prima dan bukan komposit</strong> (hanya punya 1 pembagi positif). Angka <strong>2</strong> adalah satu-satunya bilangan prima genap.
+              </div>
+            </div>
+            <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-[var(--link)]">Teorema Dasar Aritmetika</div>
+              <p class="text-sm leading-relaxed">
+                Setiap bilangan bulat positif <span class="math">&gt; 1</span> dapat ditulis secara <strong>unik (tunggal)</strong> sebagai sebuah bilangan prima, atau perkalian dua/lebih bilangan prima dalam urutan tidak menurun.
+              </p>
+              <div class="text-xs font-mono space-y-1 pt-2 border-t border-[var(--card-border)] tabular-nums">
+                <div>100 = 2 · 2 · 5 · 5 = 2² · 5²</div>
+                <div>641 = 641 (prima)</div>
+                <div>999 = 3 · 3 · 3 · 37 = 3³ · 37</div>
+                <div>1024 = 2¹⁰</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Teorema Faktor Prima ≤ floor(sqrt(n)) + Bukti -->
+          <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--link)]">Teorema Optimasi · Hal. 25</div>
+            <p class="text-sm leading-relaxed">
+              Misalkan <span class="mvar">n</span> adalah suatu <strong>bilangan komposit</strong>, maka <span class="mvar">n</span> pasti memiliki faktor prima yang kurang dari atau sama dengan <span class="math font-semibold">⌊√n⌋</span>.
+            </p>
+            <details class="rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+              <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-medium hover:bg-[var(--accent)]/60">
+                <span>Buka Bukti Lengkap (Challenging Problem Hal. 25)</span>
+                <svg class="chev w-3.5 h-3.5 text-[var(--muted-foreground)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+              </summary>
+              <div class="px-3.5 py-3 border-t border-[var(--card-border)] space-y-2 text-xs leading-relaxed">
+                <p><strong>Bukti (dengan kontradiksi):</strong></p>
+                <ol class="list-decimal list-inside space-y-1">
+                  <li>Karena <span class="mvar">n</span> komposit, terdapat bilangan bulat <span class="math">a, b</span> dengan <span class="math">1 &lt; a ≤ b &lt; n</span> sehingga <span class="math">n = a · b</span>.</li>
+                  <li>Andaikan baik <span class="mvar">a</span> maupun <span class="mvar">b</span> lebih besar dari <span class="math">√n</span> (<span class="math">a &gt; √n</span> dan <span class="math">b &gt; √n</span>).</li>
+                  <li>Akibatnya <span class="math">a · b &gt; √n · √n = n</span>, kontradiksi dengan <span class="math">n = a · b</span>!</li>
+                  <li>Oleh karena itu, setidaknya salah satu dari <span class="mvar">a</span> atau <span class="mvar">b</span> (dalam hal ini <span class="mvar">a</span>) memenuhi <span class="math">a ≤ √n</span>. Karena <span class="mvar">a</span> bilangan bulat, maka <span class="math">a ≤ ⌊√n⌋</span>.</li>
+                  <li>Berdasarkan Teorema Dasar Aritmetika, <span class="mvar">a</span> adalah prima atau memiliki faktor prima <span class="math">p ≤ a</span>. Karena <span class="math">p ∣ a</span> dan <span class="math">a ∣ n</span> (transitif), maka <span class="math">p ∣ n</span> dengan <span class="math">p ≤ a ≤ ⌊√n⌋</span>. ∎</li>
+                </ol>
+              </div>
+            </details>
+          </div>
+
+          <!-- Perbandingan Algoritma 1 vs 2 -->
+          <div class="space-y-3">
+            <h2 class="text-lg font-semibold tracking-tight">Perbandingan Algoritma Uji Primalitas (Hal. 22 &amp; 26)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-semibold">Algoritma Pertama</span>
+                  <span class="text-xs font-mono text-[var(--error)]">Maks n − 2 iterasi · O(n)</span>
+                </div>
+                <pre class="code-block p-3 rounded-lg bg-[var(--content)] text-[var(--code-foreground)] overflow-x-auto">function IsPrime(n)  // n ∈ ℤ⁺
+  prime := True; i := 2
+  if n = 1 then prime := False
+  while (prime = True) and (i &lt; n)
+    if n mod i = 0 then prime := False
+    else i := i + 1
+  return prime</pre>
+                <p class="text-xs text-[var(--muted-foreground)]">Tidak efisien untuk <span class="mvar">n</span> besar: untuk memeriksa <span class="math">n = 10<sup>6</sup> + 3</span> perlu ~1 juta langkah.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-semibold">Algoritma Kedua (Optimal)</span>
+                  <span class="text-xs font-mono text-[var(--success)]">Maks ⌊√n⌋ − 1 iterasi · O(√n)</span>
+                </div>
+                <pre class="code-block p-3 rounded-lg bg-[var(--content)] text-[var(--code-foreground)] overflow-x-auto">function IsPrime(n)  // n ∈ ℤ⁺
+  prime := True; i := 2
+  if n = 1 then prime := False
+  while (prime = True) and (i ≤ ⌊√n⌋)
+    if n mod i = 0 then prime := False
+    else i := i + 1
+  return prime</pre>
+                <p class="text-xs text-[var(--muted-foreground)]">Jauh lebih cepat! Untuk memeriksa <span class="math">n = 10<sup>6</sup> + 3</span> cukup paling banyak 999 iterasi.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cara Pengerjaan Manual -->
+          <div class="p-5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-3">
+            <div class="text-xs font-semibold uppercase tracking-wider">Cara Pengerjaan: Cek Prima &amp; Faktorisasi Prima (Hal. 27)</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
+              <div class="p-3.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] space-y-1.5">
+                <div class="text-sm font-semibold">Contoh 1: Apakah 101 prima?</div>
+                <div>1. Hitung batas atas: <span class="math">⌊√101⌋ = 10</span>.</div>
+                <div>2. Daftar bilangan prima <span class="math">≤ 10</span>: <span class="font-mono">2, 3, 5, 7</span>.</div>
+                <div>3. Uji keterbagian: <span class="font-mono">101 mod 2 = 1</span>, <span class="font-mono">101 mod 3 = 2</span>, <span class="font-mono">101 mod 5 = 1</span>, <span class="font-mono">101 mod 7 = 3</span>.</div>
+                <div class="pt-1 text-[var(--success)] font-semibold">Kesimpulan: Tidak ada yang membagi habis → 101 PRIMA.</div>
+              </div>
+              <div class="p-3.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] space-y-1.5">
+                <div class="text-sm font-semibold">Contoh 2: Apakah 7007 prima?</div>
+                <div>1. Hitung batas atas: <span class="math">⌊√7007⌋ = 83</span>.</div>
+                <div>2. Coba bagi dari prima terkecil: <span class="font-mono">2, 3, 5</span> gagal, <span class="font-mono">7</span> berhasil!</div>
+                <div class="font-mono pl-2">7007 = 7 · 1001<br/>1001 = 7 · 143<br/>143 = 11 · 13 (keduanya prima)</div>
+                <div class="pt-1 text-[var(--link)] font-semibold">Kesimpulan: KOMPOSIT, faktorisasi = 7² · 11 · 13.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kalkulator Uji Primalitas & Faktorisasi -->
+          <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-sm font-semibold">Alat Interaktif: Uji Primalitas &amp; Faktorisasi Prima</div>
+                <div class="text-xs text-[var(--muted-foreground)]">Lihat daftar pembagi prima ≤ ⌊√n⌋, trace pengujian, dan penghematan iterasi Algo 2 vs Algo 1.</div>
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-xs">
+                <button type="button" class="prime-preset px-2 py-1 rounded border border-[var(--border)] hover:bg-[var(--accent)]" data-n="101">101</button>
+                <button type="button" class="prime-preset px-2 py-1 rounded border border-[var(--border)] hover:bg-[var(--accent)]" data-n="641">641</button>
+                <button type="button" class="prime-preset px-2 py-1 rounded border border-[var(--border)] hover:bg-[var(--accent)]" data-n="999">999</button>
+                <button type="button" class="prime-preset px-2 py-1 rounded border border-[var(--border)] hover:bg-[var(--accent)]" data-n="7007">7007</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-3 items-end">
+              <label class="text-xs space-y-1 flex-1 min-w-[160px]">
+                <span class="text-[var(--muted-foreground)] font-medium">Bilangan bulat positif <span class="mvar">n</span> (1 – 10.000.000)</span>
+                <input id="prime-n" type="number" min="1" max="10000000" value="7007" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm font-mono tabular-nums" />
+              </label>
+              <button id="prime-calc" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90">
+                Uji &amp; Faktorisasi
+              </button>
+            </div>
+            <div id="prime-output" class="space-y-3"></div>
+          </div>
+
+          <!-- Challenging Problem Hal. 28 -->
+          <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-semibold uppercase tracking-wider text-[var(--link)]">Solusi Challenging Problem · Hal. 28</div>
+                <div class="text-sm font-semibold">Cetak Semua Bilangan Prima di Antara <span class="mvar">a</span> dan <span class="mvar">b</span> (Inklusif)</div>
+              </div>
+              <div class="code-lang-tabs flex gap-1 text-xs" data-group="cp-prime">
+                <button type="button" data-lang="py" class="lang-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--accent)] font-medium">Python</button>
+                <button type="button" data-lang="cpp" class="lang-btn px-2.5 py-1 rounded border border-[var(--border)] hover:bg-[var(--accent)]">C++</button>
+                <button type="button" data-lang="java" class="lang-btn px-2.5 py-1 rounded border border-[var(--border)] hover:bg-[var(--accent)]">Java</button>
+              </div>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              <strong>Trik penting:</strong> Soal mengizinkan <span class="math">a &gt; b</span> (contoh: input <span class="font-mono">101, 80</span> → output <span class="font-mono">83, 89, 97, 101</span>). Jadi tukar batas dengan <span class="font-mono">lo, hi = min(a, b), max(a, b)</span> terlebih dahulu sebelum melakukan loop dengan fungsi <span class="font-mono">is_prime</span> berbatas <span class="math">⌊√n⌋</span>.
+            </p>
+            <div data-code-group="cp-prime">
+              <pre data-lang="py" class="code-block p-3.5 rounded-lg bg-[var(--content)] text-[var(--code-foreground)] overflow-x-auto">import math
+
+def is_prime(n: int) -> bool:
+    if n &lt; 2:
+        return False
+    for i in range(2, math.isqrt(n) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+a, b = map(int, input().replace(",", " ").split())
+lo, hi = min(a, b), max(a, b)
+primes = [x for x in range(lo, hi + 1) if is_prime(x)]
+print(", ".join(map(str, primes)))</pre>
+              <pre data-lang="cpp" class="code-block hidden p-3.5 rounded-lg bg-[var(--content)] text-[var(--code-foreground)] overflow-x-auto">#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+bool isPrime(int n) {
+    if (n &lt; 2) return false;
+    for (int i = 2; 1LL * i * i &lt;= n; i++)
+        if (n % i == 0) return false;
+    return true;
+}
+
+int main() {
+    int a, b;
+    cin &gt;&gt; a &gt;&gt; b;
+    int lo = min(a, b), hi = max(a, b);
+    bool first = true;
+    for (int x = lo; x &lt;= hi; x++) {
+        if (isPrime(x)) {
+            if (!first) cout &lt;&lt; ", ";
+            cout &lt;&lt; x;
+            first = false;
+        }
+    }
+    cout &lt;&lt; "\n";
+}</pre>
+              <pre data-lang="java" class="code-block hidden p-3.5 rounded-lg bg-[var(--content)] text-[var(--code-foreground)] overflow-x-auto">import java.util.*;
+
+public class Main {
+    static boolean isPrime(int n) {
+        if (n &lt; 2) return false;
+        for (int i = 2; (long) i * i &lt;= n; i++)
+            if (n % i == 0) return false;
+        return true;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int a = sc.nextInt(), b = sc.nextInt();
+        int lo = Math.min(a, b), hi = Math.max(a, b);
+        List&lt;String&gt; out = new ArrayList&lt;&gt;();
+        for (int x = lo; x &lt;= hi; x++)
+            if (isPrime(x)) out.add(String.valueOf(x));
+        System.out.println(String.join(", ", out));
+    }
+}</pre>
+            </div>
+            <!-- Mini simulator -->
+            <div class="pt-2 border-t border-[var(--card-border)] flex flex-wrap gap-2 items-end">
+              <label class="text-xs space-y-1">
+                <span class="text-[var(--muted-foreground)]">Nilai <span class="mvar">a</span></span>
+                <input id="cp-prime-a" type="number" min="1" max="5000" value="101" class="w-24 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-mono tabular-nums" />
+              </label>
+              <label class="text-xs space-y-1">
+                <span class="text-[var(--muted-foreground)]">Nilai <span class="mvar">b</span></span>
+                <input id="cp-prime-b" type="number" min="1" max="5000" value="80" class="w-24 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-mono tabular-nums" />
+              </label>
+              <button id="cp-prime-run" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--accent)] hover:opacity-90 text-xs font-medium">Jalankan Simulasi</button>
+              <div id="cp-prime-res" class="text-xs font-mono text-[var(--foreground)] py-1.5"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-4 border-t border-[var(--border)]">
+            <button type="button" data-go="divisibility" class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] text-xs font-medium">← Bab 1: Keterbagian</button>
+            <button type="button" data-go="bases" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 text-xs font-medium">Bab 3: Basis Bilangan →</button>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MODULE 3: REPRESENTASI BILANGAN BASIS b                   -->
+        <!-- ========================================================= -->
+        <section id="mod-bases" data-module="bases" class="module-panel hidden space-y-8 fade-panel">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-[var(--border)] pb-5">
+            <div class="space-y-1.5">
+              <div class="text-xs font-medium text-[var(--muted-foreground)] uppercase tracking-wider">Bagian 1 · Bab 3 · Hal. 29–40</div>
+              <h1 class="text-2xl font-bold tracking-tight">Representasi Bilangan dalam Basis <span class="mvar">b</span></h1>
+              <p class="text-sm text-[var(--muted-foreground)]">Konversi dua arah antara desimal (basis 10), biner (2), oktal (8), dan heksadesimal (16) dengan algoritma <span class="code-block">Convert(n, b)</span>.</p>
+            </div>
+            <button type="button" data-complete="bases" class="complete-btn shrink-0 self-start px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] text-xs font-medium transition-colors whitespace-nowrap">
+              Tandai Selesai
+            </button>
+          </div>
+
+          <!-- Teorema -->
+          <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--link)]">Teorema · Ekspansi Basis b (Hal. 31–32)</div>
+            <p class="text-sm leading-relaxed">
+              Misalkan <span class="math">b &gt; 1</span> bilangan bulat. Setiap bilangan bulat positif <span class="mvar">n</span> dapat dinyatakan secara <strong>tunggal</strong> dalam bentuk:
+            </p>
+            <div class="py-3 px-4 rounded-lg bg-[var(--content)] text-center math text-sm sm:text-base font-semibold overflow-x-auto">
+              n = a<sub>k</sub> b<sup>k</sup> + a<sub>k−1</sub> b<sup>k−1</sup> + ⋯ + a<sub>1</sub> b + a<sub>0</sub>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              dengan <span class="math">0 ≤ a<sub>i</sub> &lt; b</span>, <span class="math">a<sub>k</sub> ≠ 0</span>, dan ditulis sebagai <span class="math">(a<sub>k</sub>a<sub>k−1</sub>…a<sub>1</sub>a<sub>0</sub>)<sub>b</sub></span>. Untuk <strong>heksadesimal (basis 16)</strong>, digit 10 sampai 15 direpresentasikan oleh huruf <strong>A=10, B=11, C=12, D=13, E=14, F=15</strong> (umum dijumpai pada alamat memori dan kode warna/error Windows BSOD).
+            </p>
+          </div>
+
+          <!-- Cara Pengerjaan Dua Arah -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-3">
+              <div class="text-xs font-semibold uppercase tracking-wider">Arah 1: Basis b → Desimal</div>
+              <p class="text-xs text-[var(--muted-foreground)]">Beri nomor pangkat mulai dari <strong>0 di digit paling kanan</strong>, lalu kalikan tiap digit dengan <span class="math">b<sup>posisi</sup></span> dan jumlahkan.</p>
+              <div class="space-y-2 text-xs font-mono leading-relaxed">
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)]">
+                  <div class="font-semibold text-[var(--foreground)]">(1 0101 1111)₂</div>
+                  <div class="text-[var(--muted-foreground)]">= 1·2⁸ + 0·2⁷ + 1·2⁶ + 0·2⁵ + 1·2⁴ + 1·2³ + 1·2² + 1·2¹ + 1·2⁰</div>
+                  <div class="text-[var(--foreground)] font-semibold">= 256 + 64 + 16 + 8 + 4 + 2 + 1 = 351</div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)]">
+                  <div class="font-semibold text-[var(--foreground)]">(7016)₈</div>
+                  <div class="text-[var(--muted-foreground)]">= 7·8³ + 0·8² + 1·8¹ + 6·8⁰ = 3584 + 0 + 8 + 6</div>
+                  <div class="text-[var(--foreground)] font-semibold">= 3598</div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)]">
+                  <div class="font-semibold text-[var(--foreground)]">(2AE0B)₁₆</div>
+                  <div class="text-[var(--muted-foreground)]">= 2·16⁴ + 10·16³ + 14·16² + 0·16¹ + 11·16⁰</div>
+                  <div class="text-[var(--foreground)] font-semibold">= 131072 + 40960 + 3584 + 0 + 11 = 175627</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-3">
+              <div class="text-xs font-semibold uppercase tracking-wider">Arah 2: Desimal → Basis b (Hal. 35–39)</div>
+              <p class="text-xs text-[var(--muted-foreground)]">Bagi <span class="mvar">n</span> dengan <span class="mvar">b</span> berulang kali, catat sisanya, berhenti saat hasil bagi <span class="math">q = 0</span>. <strong>Baca sisa dari bawah ke atas!</strong></p>
+              <pre class="code-block p-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)] text-[var(--code-foreground)] overflow-x-auto">procedure Convert(n, b)
+  q := n; k := 0
+  while q ≠ 0
+    aₖ := q mod b    // catat sisa (dari kanan)
+    q  := q div b    // lanjutkan hasil bagi
+    k  := k + 1
+  return (aₖ₋₁, …, a₁, a₀)ᵦ</pre>
+              <div class="space-y-2 text-xs">
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] font-mono">
+                  <div class="font-semibold">12345 → Oktal (Hal. 36)</div>
+                  <div class="text-[var(--muted-foreground)]">12345 = 8·1543 + <strong>1</strong> · 1543 = 8·192 + <strong>7</strong> · 192 = 8·24 + <strong>0</strong> · 24 = 8·3 + <strong>0</strong> · 3 = 8·0 + <strong>3</strong></div>
+                  <div class="font-semibold">Baca bawah→atas: (30071)₈</div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] font-mono">
+                  <div class="font-semibold">177130 → Heksadesimal (Hal. 37)</div>
+                  <div class="text-[var(--muted-foreground)]">Sisa dari bawah→atas: 2, 11(B), 3, 14(E), 10(A) → <strong>(2B3EA)₁₆</strong></div>
+                  <div class="text-[var(--warning)] font-sans mt-1">Catatan koreksi slide: teks soal Hal. 37 tertulis 117130, tetapi perhitungan di slide memakai 177130 (dan (2B3EA)₁₆ = 177130).</div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] font-mono">
+                  <div class="font-semibold">241 → Biner (Hal. 38)</div>
+                  <div class="text-[var(--muted-foreground)]">Sisa dari bawah→atas: 1,1,1,1,0,0,0,1 → <strong>(1111 0001)₂</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Konverter Interaktif Dua Arah -->
+          <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-sm font-semibold">Konverter Basis Interaktif + Langkah Pengerjaan</div>
+                <div class="text-xs text-[var(--muted-foreground)]">Ubah bilangan antar basis 2 hingga 16 dan lihat ekspansi pangkat &amp; pembagian berulangnya.</div>
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-xs">
+                <button type="button" class="base-preset px-2 py-1 rounded border border-[var(--border)] hover:bg-[var(--accent)]" data-val="12345" data-from="10" data-to="8">12345₁₀→₈</button>
+                <button type="button" class="base-preset px-2 py-1 rounded border border-[var(--border)] hover:bg-[var(--accent)]" data-val="177130" data-from="10" data-to="16">177130₁₀→₁₆</button>
+                <button type="button" class="base-preset px-2 py-1 rounded border border-[var(--border)] hover:bg-[var(--accent)]" data-val="2AE0B" data-from="16" data-to="10">2AE0B₁₆→₁₀</button>
+                <button type="button" class="base-preset px-2 py-1 rounded border border-[var(--border)] hover:bg-[var(--accent)]" data-val="241" data-from="10" data-to="2">241₁₀→₂</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+              <label class="text-xs space-y-1 sm:col-span-2">
+                <span class="text-[var(--muted-foreground)] font-medium">Nilai Bilangan</span>
+                <input id="base-val" type="text" value="12345" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm font-mono uppercase" />
+              </label>
+              <label class="text-xs space-y-1">
+                <span class="text-[var(--muted-foreground)] font-medium">Dari Basis</span>
+                <select id="base-from" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm">
+                  <option value="10" selected>10 (Desimal)</option>
+                  <option value="2">2 (Biner)</option>
+                  <option value="8">8 (Oktal)</option>
+                  <option value="16">16 (Heksadesimal)</option>
+                </select>
+              </label>
+              <label class="text-xs space-y-1">
+                <span class="text-[var(--muted-foreground)] font-medium">Ke Basis</span>
+                <select id="base-to" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm">
+                  <option value="2">2 (Biner)</option>
+                  <option value="8" selected>8 (Oktal)</option>
+                  <option value="10">10 (Desimal)</option>
+                  <option value="16">16 (Heksadesimal)</option>
+                </select>
+              </label>
+            </div>
+            <div id="base-output" class="space-y-3"></div>
+          </div>
+
+          <!-- Tabel Referensi 0-15 (Hal. 40) -->
+          <div class="space-y-2.5">
+            <h2 class="text-base font-semibold">Tabel Referensi Konversi (0–15, Hal. 40)</h2>
+            <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] overflow-x-auto">
+              <table class="w-full text-xs font-mono tabular-nums text-center border-collapse">
+                <thead>
+                  <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] font-sans">
+                    <th class="py-2 px-2 text-left">Desimal</th>
+                    <th class="py-2 px-2">0</th><th class="py-2 px-2">1</th><th class="py-2 px-2">2</th><th class="py-2 px-2">3</th>
+                    <th class="py-2 px-2">4</th><th class="py-2 px-2">5</th><th class="py-2 px-2">6</th><th class="py-2 px-2">7</th>
+                    <th class="py-2 px-2">8</th><th class="py-2 px-2">9</th><th class="py-2 px-2">10</th><th class="py-2 px-2">11</th>
+                    <th class="py-2 px-2">12</th><th class="py-2 px-2">13</th><th class="py-2 px-2">14</th><th class="py-2 px-2">15</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--card-border)]">
+                  <tr>
+                    <td class="py-2 px-2 text-left font-sans text-[var(--muted-foreground)]">Biner</td>
+                    <td>0</td><td>1</td><td>10</td><td>11</td><td>100</td><td>101</td><td>110</td><td>111</td>
+                    <td>1000</td><td>1001</td><td>1010</td><td>1011</td><td>1100</td><td>1101</td><td>1110</td><td>1111</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-2 text-left font-sans text-[var(--muted-foreground)]">Oktal</td>
+                    <td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td>
+                    <td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-2 text-left font-sans text-[var(--muted-foreground)]">Heks</td>
+                    <td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td>
+                    <td>8</td><td>9</td><td class="font-bold">A</td><td class="font-bold">B</td><td class="font-bold">C</td><td class="font-bold">D</td><td class="font-bold">E</td><td class="font-bold">F</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-4 border-t border-[var(--border)]">
+            <button type="button" data-go="primes" class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] text-xs font-medium">← Bab 2: Bilangan Prima</button>
+            <button type="button" data-go="gcd" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 text-xs font-medium">Bab 4: gcd, lcm &amp; Euclid →</button>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MODULE 4: GCD, LCM, EUCLID & BÉZOUT                       -->
+        <!-- ========================================================= -->
+        <section id="mod-gcd" data-module="gcd" class="module-panel hidden space-y-8 fade-panel">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-[var(--border)] pb-5">
+            <div class="space-y-1.5">
+              <div class="text-xs font-medium text-[var(--muted-foreground)] uppercase tracking-wider">Bagian 2 · Bab 4 · Hal. 1–32</div>
+              <h1 class="text-2xl font-bold tracking-tight"><span class="math">gcd</span>, <span class="math">lcm</span>, Algoritma Euclid &amp; Bézout</h1>
+              <p class="text-sm text-[var(--muted-foreground)]">Mencari FPB dan KPK secara efisien, relatif prima, menyatakan <span class="math">gcd</span> sebagai kombinasi linier, serta solusi CP 1 &amp; CP 2.</p>
+            </div>
+            <button type="button" data-complete="gcd" class="complete-btn shrink-0 self-start px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] text-xs font-medium transition-colors whitespace-nowrap">
+              Tandai Selesai
+            </button>
+          </div>
+
+          <!-- Definisi gcd & lcm -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-[var(--link)]">Definisi · FPB / gcd (Hal. 6–8)</div>
+              <p class="text-sm leading-relaxed">
+                Untuk <span class="math">a, b ∈ ℤ</span> (<strong>tidak keduanya nol</strong>), bilangan bulat terbesar <span class="mvar">d</span> yang membagi <span class="mvar">a</span> dan <span class="mvar">b</span> disebut <span class="math font-semibold">gcd(a, b)</span>. Memenuhi:
+              </p>
+              <ol class="list-decimal list-inside text-xs space-y-1 text-[var(--muted-foreground)]">
+                <li><span class="math">d ∣ a</span> dan <span class="math">d ∣ b</span>,</li>
+                <li>Jika <span class="math">c ∣ a</span> dan <span class="math">c ∣ b</span>, maka <span class="math">c ∣ d</span>.</li>
+              </ol>
+              <div class="text-xs pt-2 border-t border-[var(--card-border)] space-y-1">
+                <div><strong>Faktorisasi prima:</strong> <span class="math">gcd(a, b) = p<sub>1</sub><sup>min(a<sub>1</sub>,b<sub>1</sub>)</sup> · ⋯ · p<sub>n</sub><sup>min(a<sub>n</sub>,b<sub>n</sub>)</sup></span></div>
+                <div class="text-[var(--muted-foreground)]"><strong>Catatan negatif &amp; nol:</strong> <span class="math">gcd(−3, −9) = 3</span>, <span class="math">gcd(−3, 0) = 3</span> (hasil selalu positif).</div>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-[var(--link)]">Definisi · KPK / lcm (Hal. 13–15)</div>
+              <p class="text-sm leading-relaxed">
+                Untuk <span class="math">a, b ∈ ℤ<sup>+</sup></span>, bilangan bulat positif terkecil <span class="mvar">c</span> yang merupakan kelipatan <span class="mvar">a</span> dan <span class="mvar">b</span> disebut <span class="math font-semibold">lcm(a, b)</span>. Memenuhi:
+              </p>
+              <ol class="list-decimal list-inside text-xs space-y-1 text-[var(--muted-foreground)]">
+                <li><span class="math">a ∣ c</span> dan <span class="math">b ∣ c</span>,</li>
+                <li>Jika <span class="math">a ∣ d</span> dan <span class="math">b ∣ d</span>, maka <span class="math">c ∣ d</span>.</li>
+              </ol>
+              <div class="text-xs pt-2 border-t border-[var(--card-border)] space-y-1">
+                <div><strong>Faktorisasi prima:</strong> <span class="math">lcm(a, b) = p<sub>1</sub><sup>max(a<sub>1</sub>,b<sub>1</sub>)</sup> · ⋯ · p<sub>n</sub><sup>max(a<sub>n</sub>,b<sub>n</sub>)</sup></span></div>
+                <div class="text-[var(--muted-foreground)]"><strong>Catatan koreksi Hal. 14:</strong> Daftar kelipatan 3 tertulis 3, 9, 12… (angka <strong>6</strong> terlewat di slide asli); hasil tetap <span class="math">lcm(7, 3) = 21</span>.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Relatif Prima & Teorema Penting -->
+          <div class="p-5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-3">
+            <div class="text-sm font-semibold">Relatif Prima &amp; Teorema Penting <span class="math">gcd</span> / <span class="math">lcm</span> (Hal. 9–11, 28)</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed">
+              <div class="p-3.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] space-y-1.5">
+                <div><strong>Relatif Prima:</strong> <span class="math">a</span> dan <span class="math">b</span> relatif prima jika <span class="math font-semibold">gcd(a, b) = 1</span>.</div>
+                <div><strong>Relatif Prima Sepasang-sepasang</strong> (<em>pairwise relatively prime</em>): setiap pasangan berbeda memiliki <span class="math">gcd(a<sub>i</sub>, a<sub>j</sub>) = 1</span>.</div>
+                <div class="pt-1 border-t border-[var(--card-border)] text-[var(--muted-foreground)]">
+                  <div>• <strong>10, 17, 21:</strong> <span class="math">gcd(10,17)=1, gcd(10,21)=1, gcd(17,21)=1</span> → <span class="text-[var(--success)] font-medium">YA</span></div>
+                  <div>• <strong>10, 19, 24:</strong> <span class="math">gcd(10,24)=2 ≠ 1</span> → <span class="text-[var(--error)] font-medium">TIDAK</span></div>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] space-y-1">
+                <div>1. Setiap faktor bersama <span class="math">a, b</span> membagi <span class="math">gcd(a, b)</span>.</div>
+                <div>2. Untuk <span class="math">k &gt; 0</span>: <span class="math">gcd(ka, kb) = k · gcd(a, b)</span>.</div>
+                <div>3. Jika <span class="math">gcd(a,b)=1</span> &amp; <span class="math">gcd(a,c)=1</span>, maka <span class="math">gcd(a, bc)=1</span>.</div>
+                <div>4. <strong>Lemma Euclid:</strong> Jika <span class="math">a ∣ bc</span> &amp; <span class="math">gcd(a,b)=1</span>, maka <span class="math">a ∣ c</span>.</div>
+                <div>5. <strong>Asosiatif 3 bilangan:</strong> <span class="math">gcd(gcd(a,b), c) = gcd(a, gcd(b,c))</span> (begitu juga <span class="math">lcm</span>).</div>
+                <div class="pt-1 border-t border-[var(--card-border)] font-semibold">6. Hubungan Emas: <span class="math">a · b = gcd(a, b) · lcm(a, b)</span></div>
+              </div>
+            </div>
+            <details class="rounded-lg bg-[var(--card)] border border-[var(--card-border)]">
+              <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-medium hover:bg-[var(--accent)]/60">
+                <span>Buka Bukti: a · b = gcd(a, b) · lcm(a, b) (Challenging Problem Hal. 28)</span>
+                <svg class="chev w-3.5 h-3.5 text-[var(--muted-foreground)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+              </summary>
+              <div class="px-3.5 py-3 border-t border-[var(--card-border)] text-xs leading-relaxed space-y-1.5">
+                <p>Tulis faktorisasi prima <span class="math">a = ∏ p<sub>i</sub><sup>a<sub>i</sub></sup></span> dan <span class="math">b = ∏ p<sub>i</sub><sup>b<sub>i</sub></sup></span> (dengan <span class="math">a<sub>i</sub>, b<sub>i</sub> ≥ 0</span>).</p>
+                <p>Untuk sebarang dua bilangan real <span class="math">x, y</span>, selalu berlaku identitas <span class="math font-semibold">min(x, y) + max(x, y) = x + y</span> (karena salah satunya adalah <span class="mvar">x</span> dan lainnya adalah <span class="mvar">y</span>).</p>
+                <p>Maka: <span class="math">gcd(a,b) · lcm(a,b) = ∏ p<sub>i</sub><sup>min(a<sub>i</sub>,b<sub>i</sub>)</sup> · ∏ p<sub>i</sub><sup>max(a<sub>i</sub>,b<sub>i</sub>)</sup> = ∏ p<sub>i</sub><sup>min(a<sub>i</sub>,b<sub>i</sub>) + max(a<sub>i</sub>,b<sub>i</sub>)</sup> = ∏ p<sub>i</sub><sup>a<sub>i</sub> + b<sub>i</sub></sup> = (∏ p<sub>i</sub><sup>a<sub>i</sub></sup>)(∏ p<sub>i</sub><sup>b<sub>i</sub></sup>) = a · b</span>. ∎</p>
+              </div>
+            </details>
+          </div>
+
+          <!-- Algoritma Euclid & Pseudocode -->
+          <div class="space-y-3">
+            <h2 class="text-lg font-semibold tracking-tight">Algoritma Euclid (Hal. 16–22)</h2>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+              Mencari faktorisasi prima untuk bilangan besar itu lambat. Algoritma Euclid jauh lebih cepat berdasarkan teorema: <strong>jika <span class="math">a = bq + r</span>, maka <span class="math">gcd(a, b) = gcd(b, r) = gcd(b, a mod b)</span></strong>. Ulangi sampai sisa <span class="math">r = 0</span>; <strong>sisa tak-nol terakhir</strong> adalah <span class="math">gcd</span>-nya!
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+                <div class="text-sm font-semibold">Versi Iteratif (Hal. 19)</div>
+                <pre class="code-block p-3 rounded-lg bg-[var(--content)] text-[var(--code-foreground)] overflow-x-auto">function gcd(a, b)   // a, b ∈ ℤ⁺
+  x := a
+  y := b
+  while y ≠ 0
+    r := x mod y
+    x := y
+    y := r
+  return x</pre>
+              </div>
+              <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+                <div class="text-sm font-semibold">Versi Rekursif (Hal. 20)</div>
+                <pre class="code-block p-3 rounded-lg bg-[var(--content)] text-[var(--code-foreground)] overflow-x-auto">function gcd(a, b)   // a, b ∈ ℤ⁺
+  if b = 0
+    return a
+  else
+    return gcd(b, a mod b)</pre>
+              </div>
+            </div>
+            <details class="rounded-xl bg-[var(--card)] border border-[var(--border)]">
+              <summary class="px-4 py-3 cursor-pointer flex items-center justify-between text-sm font-medium hover:bg-[var(--accent)]/60">
+                <span>Lihat Latihan Slide Hal. 17, 21, 22 (91 &amp; 287, 414 &amp; 662, 1147 &amp; 899)</span>
+                <svg class="chev w-4 h-4 text-[var(--muted-foreground)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+              </summary>
+              <div class="px-4 py-3 border-t border-[var(--border)] grid grid-cols-1 md:grid-cols-3 gap-3 text-xs font-mono">
+                <div class="p-3 rounded-lg bg-[var(--content)] space-y-1">
+                  <div class="font-sans font-semibold text-[var(--foreground)]">gcd(287, 91)</div>
+                  <div>287 = 91·3 + 14</div>
+                  <div>91 = 14·6 + <strong>7</strong></div>
+                  <div>14 = 7·2 + 0</div>
+                  <div class="font-sans font-semibold pt-1">Hasil: 7</div>
+                </div>
+                <div class="p-3 rounded-lg bg-[var(--content)] space-y-1">
+                  <div class="font-sans font-semibold text-[var(--foreground)]">gcd(662, 414)</div>
+                  <div>662 = 414·1 + 248</div>
+                  <div>414 = 248·1 + 166</div>
+                  <div>248 = 166·1 + 82</div>
+                  <div>166 = 82·2 + <strong>2</strong></div>
+                  <div>82 = 2·41 + 0</div>
+                  <div class="font-sans font-semibold pt-1">Hasil: 2</div>
+                </div>
+                <div class="p-3 rounded-lg bg-[var(--content)] space-y-1">
+                  <div class="font-sans font-semibold text-[var(--foreground)]">gcd(1147, 899)</div>
+                  <div>1147 = 899·1 + 248</div>
+                  <div>899 = 248·3 + 155</div>
+                  <div>248 = 155·1 + 93</div>
+                  <div>155 = 93·1 + 62</div>
+                  <div>93 = 62·1 + <strong>31</strong></div>
+                  <div>62 = 31·2 + 0</div>
+                  <div class="font-sans font-semibold pt-1">Hasil: 31</div>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- Teorema Bézout & Substitusi Balik -->
+          <div class="space-y-3">
+            <h2 class="text-lg font-semibold tracking-tight">Teorema Bézout &amp; "Proses yang Dibalik" (Hal. 23–26)</h2>
+            <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+              <div class="text-xs font-semibold uppercase tracking-wider text-[var(--link)]">Teorema Bézout</div>
+              <p class="text-sm leading-relaxed">
+                Apabila <span class="math">a, b ∈ ℤ</span> (tidak keduanya nol), maka terdapat bilangan bulat <span class="math">s, t ∈ ℤ</span> (disebut <strong>koefisien Bézout</strong>) yang memenuhi:
+              </p>
+              <div class="py-2.5 px-4 rounded-lg bg-[var(--content)] text-center math text-base font-semibold">gcd(a, b) = s · a + t · b</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                <strong>Koefisien Bézout tidak unik!</strong> Sebagai contoh, <span class="math">gcd(6, 14) = 2 = (−2)·6 + (1)·14 = (5)·6 + (−2)·14 = (12)·6 + (−5)·14</span>. (Secara umum, bisa tambah/kurang <span class="math">b/d</span> pada <span class="mvar">s</span> dan kurang/tambah <span class="math">a/d</span> pada <span class="mvar">t</span>.)
+              </p>
+            </div>
+
+            <div class="p-5 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-3">
+              <div class="text-xs font-semibold uppercase tracking-wider">Cara Pengerjaan: Substitusi Balik (Back-Substitution)</div>
+              <p class="text-xs text-[var(--muted-foreground)]">Kunci utama agar tidak salah hitung: <strong>perlakukan sisa-sisa (seperti 54, 36, 198, 252) seperti variabel aljabar</strong> — jangan dikalikan sampai baris terakhir!</p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono leading-relaxed">
+                <div class="p-3.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] space-y-1.5">
+                  <div class="font-sans font-semibold text-sm">Latihan Hal. 25: gcd(252, 198)</div>
+                  <div class="text-[var(--muted-foreground)]">Langkah maju (Euclid):<br/>(1) 252 = 1·198 + 54 ⇒ 54 = 252 − 1·198<br/>(2) 198 = 3·54 + 36 ⇒ 36 = 198 − 3·54<br/>(3) 54 = 1·36 + <strong>18</strong> ⇒ 18 = 54 − 1·36<br/>(4) 36 = 2·18 + 0</div>
+                  <div class="pt-1 border-t border-[var(--card-border)]">Proses dibalik:<br/>18 = 54 − 1·36 &nbsp;&nbsp;(dari 3)<br/>= 54 − 1·(198 − 3·54) &nbsp;&nbsp;(dari 2)<br/>= 4·54 − 1·198<br/>= 4·(252 − 1·198) − 1·198 &nbsp;&nbsp;(dari 1)<br/>= <strong>4·252 − 5·198</strong> &nbsp;(s=4, t=−5)</div>
+                </div>
+                <div class="p-3.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] space-y-1.5">
+                  <div class="font-sans font-semibold text-sm">Latihan Hal. 26: gcd(312, 70)</div>
+                  <div class="text-[var(--muted-foreground)]">Langkah maju (Euclid):<br/>(5) 312 = 4·70 + 32 ⇒ 32 = 312 − 4·70<br/>(6) 70 = 2·32 + 6 ⇒ 6 = 70 − 2·32<br/>(7) 32 = 5·6 + <strong>2</strong> ⇒ 2 = 32 − 5·6<br/>(8) 6 = 3·2 + 0</div>
+                  <div class="pt-1 border-t border-[var(--card-border)]">Proses dibalik:<br/>2 = 32 − 5·6 &nbsp;&nbsp;(dari 7)<br/>= 32 − 5·(70 − 2·32) &nbsp;&nbsp;(dari 6)<br/>= 11·32 − 5·70<br/>= 11·(312 − 4·70) − 5·70 &nbsp;&nbsp;(dari 5)<br/>= <strong>11·312 − 49·70</strong> &nbsp;(s=11, t=−49)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kalkulator Interaktif Euclid & Bézout -->
+          <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-sm font-semibold">Kalkulator Interaktif Euclid, Bézout &amp; <span class="math">lcm</span></div>
+                <div class="text-xs text-[var(--muted-foreground)]">Otomatis menampilkan langkah pembagian Euclid, substitusi balik persis seperti slide, <span class="math">lcm</span>, dan status relatif prima.</div>
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-xs">
+                <button type="button" class="euclid-preset px-2 py-1 rounded border border-[var(--border)] hover:bg-[var(--accent)]" data-a="252" data-b="198">252, 198</button>
+                <button type="button" class="euclid-preset px-2 py-1 rounded border border-[var(--border)] hover:bg-[var(--accent)]" data-a="312" data-b="70">312, 70</button>
+                <button type="button" class="euclid-preset px-2 py-1 rounded border border-[var(--border)] hover:bg-[var(--accent)]" data-a="1147" data-b="899">1147, 899</button>
+                <button type="button" class="euclid-preset px-2 py-1 rounded border border-[var(--border)] hover:bg-[var(--accent)]" data-a="414" data-b="662">414, 662</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 items-end">
+              <label class="text-xs space-y-1">
+                <span class="text-[var(--muted-foreground)] font-medium">Bilangan <span class="mvar">a</span></span>
+                <input id="eu-a" type="number" value="252" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm font-mono tabular-nums" />
+              </label>
+              <label class="text-xs space-y-1">
+                <span class="text-[var(--muted-foreground)] font-medium">Bilangan <span class="mvar">b</span></span>
+                <input id="eu-b" type="number" value="198" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm font-mono tabular-nums" />
+              </label>
+              <button id="eu-calc" type="button" class="col-span-2 sm:col-span-1 px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90">
+                Hitung Langkah
+              </button>
+            </div>
+            <div id="eu-output" class="space-y-3"></div>
+          </div>
+
+          <!-- CP 1 & CP 2 -->
+          <div class="space-y-3">
+            <h2 class="text-lg font-semibold tracking-tight">Solusi Challenging Problems (Hal. 29–32)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- CP 1 -->
+              <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+                <div>
+                  <div class="text-xs font-semibold text-[var(--link)] uppercase">CP 1 · Toko Roti Alice &amp; Bob (Kemasan)</div>
+                  <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">
+                    Ada <span class="mvar">A</span> roti coklat &amp; <span class="mvar">B</span> roti keju. Semua roti harus masuk kemasan dengan isi tiap kemasan sama. Cari jumlah kemasan maksimal <span class="mvar">N</span>, serta isi coklat <span class="mvar">C</span> dan keju <span class="mvar">K</span> per kemasan.
+                  </p>
+                </div>
+                <div class="p-2.5 rounded-lg bg-[var(--content)] text-xs font-mono">
+                  N = gcd(A, B) &nbsp;|&nbsp; C = A / N &nbsp;|&nbsp; K = B / N
+                </div>
+                <div class="code-lang-tabs flex gap-1 text-xs" data-group="cp1">
+                  <button type="button" data-lang="py" class="lang-btn px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--accent)] font-medium">Py</button>
+                  <button type="button" data-lang="cpp" class="lang-btn px-2 py-0.5 rounded border border-[var(--border)]">C++</button>
+                  <button type="button" data-lang="java" class="lang-btn px-2 py-0.5 rounded border border-[var(--border)]">Java</button>
+                </div>
+                <div data-code-group="cp1">
+                  <pre data-lang="py" class="code-block p-3 rounded-lg bg-[var(--content)] text-[var(--code-foreground)] overflow-x-auto">import math
+A, B = map(int, input().replace(",", " ").split())
+N = math.gcd(A, B)
+print(f"{N}, {A // N}, {B // N}")</pre>
+                  <pre data-lang="cpp" class="code-block hidden p-3 rounded-lg bg-[var(--content)] text-[var(--code-foreground)] overflow-x-auto">#include &lt;iostream&gt;
+#include &lt;numeric&gt;
+using namespace std;
+int main() {
+    int A, B; cin &gt;&gt; A &gt;&gt; B;
+    int N = gcd(A, B);
+    cout &lt;&lt; N &lt;&lt; ", " &lt;&lt; A/N &lt;&lt; ", " &lt;&lt; B/N &lt;&lt; "\n";
+}</pre>
+                  <pre data-lang="java" class="code-block hidden p-3 rounded-lg bg-[var(--content)] text-[var(--code-foreground)] overflow-x-auto">static int gcd(int a, int b) {
+    return b == 0 ? a : gcd(b, a % b);
+}
+// Output: N = gcd(A,B); C = A/N; K = B/N;</pre>
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)] font-mono">Contoh: (720,900)→180,4,5 · (30,120)→30,1,4 · (31,33)→1,31,33</div>
+              </div>
+
+              <!-- CP 2 -->
+              <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+                <div>
+                  <div class="text-xs font-semibold text-[var(--link)] uppercase">CP 2 · Kedai Kopi Carlos (Periode Tutup)</div>
+                  <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">
+                    Toko Alice tutup setiap <span class="mvar">A</span> hari sekali, toko Bob setiap <span class="mvar">B</span> hari sekali. Kapan keduanya tutup bersama lagi (periode <span class="mvar">P</span>)?
+                  </p>
+                </div>
+                <div class="p-2.5 rounded-lg bg-[var(--content)] text-xs font-mono">
+                  P = lcm(A, B) = (A / gcd(A, B)) · B
+                </div>
+                <div class="code-lang-tabs flex gap-1 text-xs" data-group="cp2">
+                  <button type="button" data-lang="py" class="lang-btn px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--accent)] font-medium">Py</button>
+                  <button type="button" data-lang="cpp" class="lang-btn px-2 py-0.5 rounded border border-[var(--border)]">C++</button>
+                  <button type="button" data-lang="java" class="lang-btn px-2 py-0.5 rounded border border-[var(--border)]">Java</button>
+                </div>
+                <div data-code-group="cp2">
+                  <pre data-lang="py" class="code-block p-3 rounded-lg bg-[var(--content)] text-[var(--code-foreground)] overflow-x-auto">import math
+A, B = map(int, input().replace(",", " ").split())
+P = (A // math.gcd(A, B)) * B  # atau math.lcm(A, B)
+print(P)</pre>
+                  <pre data-lang="cpp" class="code-block hidden p-3 rounded-lg bg-[var(--content)] text-[var(--code-foreground)] overflow-x-auto">#include &lt;iostream&gt;
+#include &lt;numeric&gt;
+using namespace std;
+int main() {
+    int A, B; cin &gt;&gt; A &gt;&gt; B;
+    long long P = (A / gcd(A, B)) * 1LL * B;
+    cout &lt;&lt; P &lt;&lt; "\n";
+}</pre>
+                  <pre data-lang="java" class="code-block hidden p-3 rounded-lg bg-[var(--content)] text-[var(--code-foreground)] overflow-x-auto">static int gcd(int a, int b) {
+    return b == 0 ? a : gcd(b, a % b);
+}
+// Output: P = (A / gcd(A, B)) * B;</pre>
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)] font-mono">Contoh: (14,21)→42 · (30,10)→30 · (7,15)→105</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-4 border-t border-[var(--border)]">
+            <button type="button" data-go="bases" class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] text-xs font-medium">← Bab 3: Basis Bilangan</button>
+            <button type="button" data-go="modular" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 text-xs font-medium">Bab 5: Modular &amp; Ring ℤₘ →</button>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MODULE 5: ARITMETIKA MODULAR & RING Z_m                   -->
+        <!-- ========================================================= -->
+        <section id="mod-modular" data-module="modular" class="module-panel hidden space-y-8 fade-panel">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-[var(--border)] pb-5">
+            <div class="space-y-1.5">
+              <div class="text-xs font-medium text-[var(--muted-foreground)] uppercase tracking-wider">Bagian 2 · Bab 5 · Hal. 33–42</div>
+              <h1 class="text-2xl font-bold tracking-tight">Aritmetika Modular &amp; Ring <span class="math">ℤ<sub>m</sub></span></h1>
+              <p class="text-sm text-[var(--muted-foreground)]">Definisi kongruensi modulo <span class="mvar">m</span>, bukti teorema aritmetika modular, sifat aljabar Ring <span class="math">ℤ<sub>m</sub></span>, dan tabel Cayley interaktif.</p>
+            </div>
+            <button type="button" data-complete="modular" class="complete-btn shrink-0 self-start px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] text-xs font-medium transition-colors whitespace-nowrap">
+              Tandai Selesai
+            </button>
+          </div>
+
+          <!-- Definisi Kongruensi -->
+          <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--link)]">Definisi · Kongruensi Modulo m (Hal. 34–36)</div>
+            <p class="text-sm leading-relaxed">
+              Apabila <span class="math">a, b ∈ ℤ</span> dan <span class="math">m ∈ ℤ<sup>+</sup></span> (disebut <strong>modulus</strong>), maka <span class="mvar">a</span> <strong>kongruen</strong> dengan <span class="mvar">b</span> modulo <span class="mvar">m</span>, ditulis <span class="math font-semibold">a ≡ b (mod m)</span>, jika dan hanya jika:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-center text-xs">
+              <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+                <div class="math text-sm font-semibold">m ∣ (a − b)</div>
+                <div class="text-[var(--muted-foreground)] mt-1">Definisi utama (paling mudah dipakai)</div>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+                <div class="math text-sm font-semibold">a = b + k·m</div>
+                <div class="text-[var(--muted-foreground)] mt-1">Untuk suatu <span class="math">k ∈ ℤ</span></div>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+                <div class="math text-sm font-semibold">a mod m = b mod m</div>
+                <div class="text-[var(--muted-foreground)] mt-1">Sisa pembagian sama</div>
+              </div>
+            </div>
+            <details class="rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+              <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-medium hover:bg-[var(--accent)]/60">
+                <span>Lihat Pembahasan Latihan Slide Hal. 35 &amp; Contoh Hal. 37</span>
+                <svg class="chev w-3.5 h-3.5 text-[var(--muted-foreground)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+              </summary>
+              <div class="px-3.5 py-3 border-t border-[var(--card-border)] grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs leading-relaxed">
+                <div>1. <span class="math">17 ≡ 5 (mod 6)</span>: <span class="text-[var(--success)] font-semibold">Benar</span>, karena <span class="math">6 ∣ (17−5) = 12</span>.</div>
+                <div>2. <span class="math">−17 ≡ 5 (mod 6)</span>: <span class="text-[var(--error)] font-semibold">Salah</span>, karena <span class="math">6 ∤ (−17−5) = −22</span>.</div>
+                <div>3. <span class="math">17 ≡ 2 (mod 7)</span>: <span class="text-[var(--error)] font-semibold">Salah</span>, karena <span class="math">7 ∤ (17−2) = 15</span>.</div>
+                <div>4. <span class="math">−17 ≡ 2 (mod 7)</span>: <span class="text-[var(--error)] font-semibold">Salah</span>, karena <span class="math">7 ∤ (−17−2) = −19</span>.</div>
+                <div>5. <span class="math">8 ≡ 4 (mod 4)</span>: <span class="text-[var(--success)] font-semibold">Benar</span>, karena <span class="math">4 ∣ (8−4) = 4</span>.</div>
+                <div>6. <span class="math">−8 ≡ 4 (mod 4)</span>: <span class="text-[var(--success)] font-semibold">Benar</span>, karena <span class="math">4 ∣ (−8−4) = −12</span>.</div>
+                <div class="sm:col-span-2 pt-2 border-t border-[var(--card-border)] text-[var(--muted-foreground)]">
+                  Contoh Hal. 37: <span class="font-mono">23 ≡ 3 (mod 5)</span> · <span class="font-mono">27 ≡ 3 (mod 3)</span> · <span class="font-mono">6 ≡ 6 (mod 8)</span> · <span class="font-mono">0 ≡ 0 (mod 12)</span> · <span class="font-mono">−41 ≡ 4 (mod 9)</span> · <span class="font-mono">−39 ≡ 0 (mod 13)</span>.
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- Teorema Aritmetika Modular + Bukti -->
+          <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--link)]">Teorema Aritmetika Modular (Hal. 38)</div>
+            <p class="text-sm">Jika <span class="math">a ≡ b (mod m)</span> dan <span class="math">c ≡ d (mod m)</span>, maka:</p>
+            <ol class="list-decimal list-inside text-sm space-y-1">
+              <li><span class="math font-semibold">a + c ≡ b + d (mod m)</span></li>
+              <li><span class="math font-semibold">a · c ≡ b · d (mod m)</span></li>
+              <li><span class="math font-semibold">a<sup>r</sup> ≡ b<sup>r</sup> (mod m)</span> untuk setiap bilangan bulat tak negatif <span class="mvar">r</span>.</li>
+            </ol>
+            <p class="text-xs text-[var(--muted-foreground)]">Contoh (Hal. 38): dari <span class="math">7 ≡ 2 (mod 5)</span> dan <span class="math">11 ≡ 1 (mod 5)</span>, didapat <span class="math">7+11 ≡ 2+1 = 3 (mod 5)</span>, <span class="math">7·11 ≡ 2·1 = 2 (mod 5)</span>, dan <span class="math">11<sup>r</sup> ≡ 1<sup>r</sup> ≡ 1 (mod 5)</span>.</p>
+            <details class="rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+              <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-medium hover:bg-[var(--accent)]/60">
+                <span>Buka Bukti Lengkap (Challenging Problems Hal. 38)</span>
+                <svg class="chev w-3.5 h-3.5 text-[var(--muted-foreground)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+              </summary>
+              <div class="px-3.5 py-3 border-t border-[var(--card-border)] text-xs leading-relaxed space-y-2">
+                <div>Dari hipotesis, terdapat <span class="math">s, t ∈ ℤ</span> sehingga <span class="math">a = b + sm</span> dan <span class="math">c = d + tm</span>.</div>
+                <div><strong>Bukti (1):</strong> <span class="math">a + c = (b + sm) + (d + tm) = (b + d) + (s + t)m</span>. Karena <span class="math">s+t ∈ ℤ</span>, maka <span class="math">a + c ≡ b + d (mod m)</span>.</div>
+                <div><strong>Bukti (2):</strong> <span class="math">ac = (b + sm)(d + tm) = bd + (bt + ds + stm)m</span>. Karena <span class="math">bt + ds + stm ∈ ℤ</span>, maka <span class="math">ac ≡ bd (mod m)</span>.</div>
+                <div><strong>Bukti (3):</strong> Dengan induksi matematika pada <span class="mvar">r</span>: Basis <span class="math">r = 0</span>: <span class="math">a<sup>0</sup> = 1 ≡ 1 = b<sup>0</sup> (mod m)</span>. Langkah induksi: asumsikan <span class="math">a<sup>k</sup> ≡ b<sup>k</sup> (mod m)</span>; kalikan dengan <span class="math">a ≡ b (mod m)</span> memakai sifat (2), maka <span class="math">a<sup>k+1</sup> ≡ b<sup>k+1</sup> (mod m)</span>. ∎</div>
+              </div>
+            </details>
+          </div>
+
+          <!-- Ring Z_m -->
+          <div class="space-y-3">
+            <h2 class="text-lg font-semibold tracking-tight">Ring <span class="math">ℤ<sub>m</sub></span> &amp; Sifat-sifatnya (Hal. 39–42)</h2>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+              Himpunan <span class="math">ℤ<sub>m</sub> = {0, 1, 2, …, m − 1}</span> dengan operasi penjumlahan <span class="math">a +<sub>m</sub> b = (a + b) mod m</span> dan perkalian <span class="math">a ·<sub>m</sub> b = (ab) mod m</span> (contoh Hal. 39: <span class="math">7 +<sub>11</sub> 9 = 16 mod 11 = 5</span> dan <span class="math">7 ·<sub>11</sub> 9 = 63 mod 11 = 8</span>).
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+              <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]"><strong>1. Tertutup (Closure)</strong><div class="text-[var(--muted-foreground)] mt-0.5"><span class="math">a +<sub>m</sub> b ∈ ℤ<sub>m</sub></span> dan <span class="math">a ·<sub>m</sub> b ∈ ℤ<sub>m</sub></span>.</div></div>
+              <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]"><strong>2. Asosiatif</strong><div class="text-[var(--muted-foreground)] mt-0.5"><span class="math">(a+b)+c = a+(b+c)</span> dan <span class="math">(ab)c = a(bc)</span>.</div></div>
+              <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]"><strong>3. Komutatif</strong><div class="text-[var(--muted-foreground)] mt-0.5"><span class="math">a+b = b+a</span> dan <span class="math">a·b = b·a</span>.</div></div>
+              <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]"><strong>4. Identitas 0 &amp; 1</strong><div class="text-[var(--muted-foreground)] mt-0.5"><span class="math">a +<sub>m</sub> 0 = a</span> dan <span class="math">a ·<sub>m</sub> 1 = a</span>.</div></div>
+              <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]"><strong>5. Invers Aditif</strong><div class="text-[var(--muted-foreground)] mt-0.5">Untuk <span class="math">a ≠ 0</span> adalah <span class="math">m − a</span>; untuk <span class="math">a = 0</span> adalah <span class="math">0</span> (karena <span class="math">m mod m = 0</span>).</div></div>
+              <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]"><strong>6. Distributif (pelengkap)</strong><div class="text-[var(--muted-foreground)] mt-0.5"><span class="math">a · (b + c) = a·b + a·c</span> di <span class="math">ℤ<sub>m</sub></span> (syarat lengkap ring komutatif).</div></div>
+            </div>
+          </div>
+
+          <!-- Generator Tabel Cayley Interaktif -->
+          <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-sm font-semibold">Generator Interaktif Tabel Penjumlahan &amp; Perkalian <span class="math">ℤ<sub>m</sub></span></div>
+                <div class="text-xs text-[var(--muted-foreground)]">Arahkan kursor ke sel untuk menyorot baris/kolom. Sel berbingkai hijau menunjukkan pasangan <strong>invers perkalian</strong> (<span class="math">a ·<sub>m</sub> b = 1</span>).</div>
+              </div>
+              <div class="flex items-center gap-2 text-xs">
+                <label class="text-[var(--muted-foreground)] font-medium" for="zm-m">Pilih <span class="mvar">m</span>:</label>
+                <select id="zm-m" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-mono text-xs">
+                  <option value="2">ℤ₂ (Hal. 41)</option>
+                  <option value="3">ℤ₃ (Hal. 42)</option>
+                  <option value="4" selected>ℤ₄ (Hal. 42)</option>
+                  <option value="5">ℤ₅ (prima)</option>
+                  <option value="6">ℤ₆</option>
+                  <option value="7">ℤ₇ (prima)</option>
+                  <option value="8">ℤ₈</option>
+                  <option value="9">ℤ₉</option>
+                  <option value="10">ℤ₁₀</option>
+                  <option value="11">ℤ₁₁ (prima)</option>
+                </select>
+              </div>
+            </div>
+            <div id="zm-tables" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            <div id="zm-summary" class="text-xs text-[var(--muted-foreground)] p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)]"></div>
+          </div>
+
+          <div class="flex items-center justify-between pt-4 border-t border-[var(--border)]">
+            <button type="button" data-go="gcd" class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] text-xs font-medium">← Bab 4: gcd, lcm &amp; Euclid</button>
+            <button type="button" data-go="congruence" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 text-xs font-medium">Bab 6: Kongruensi Linier →</button>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MODULE 6: INVERS MODULO & KONGRUENSI LINIER               -->
+        <!-- ========================================================= -->
+        <section id="mod-congruence" data-module="congruence" class="module-panel hidden space-y-8 fade-panel">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-[var(--border)] pb-5">
+            <div class="space-y-1.5">
+              <div class="text-xs font-medium text-[var(--muted-foreground)] uppercase tracking-wider">Bagian 2 · Bab 6 · Hal. 43–62</div>
+              <h1 class="text-2xl font-bold tracking-tight">Invers Modulo &amp; Kongruensi Linier</h1>
+              <p class="text-sm text-[var(--muted-foreground)]">3 cara mencari <span class="math">a⁻¹ mod m</span>, 3 kasus solusi <span class="math">ax ≡ b (mod m)</span>, penyelesaian di Ring <span class="math">ℤ<sub>m</sub></span>, dan solver interaktif.</p>
+            </div>
+            <button type="button" data-complete="congruence" class="complete-btn shrink-0 self-start px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] text-xs font-medium transition-colors whitespace-nowrap">
+              Tandai Selesai
+            </button>
+          </div>
+
+          <!-- Definisi & Teorema Keberadaan Invers -->
+          <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--link)]">Invers Perkalian Modulo m (Hal. 47–50)</div>
+            <p class="text-sm leading-relaxed">
+              Bilangan <span class="math">a<sup>−1</sup> ∈ ℤ</span> disebut <strong>invers dari <span class="mvar">a</span> modulo <span class="mvar">m</span></strong> jika <span class="math font-semibold">a<sup>−1</sup> · a ≡ a · a<sup>−1</sup> ≡ 1 (mod m)</span>.
+            </p>
+            <div class="py-2.5 px-4 rounded-lg bg-[var(--content)] text-center math text-sm sm:text-base font-semibold">
+              a<sup>−1</sup> ada di ℤ<sub>m</sub> &nbsp;⇔&nbsp; gcd(a, m) = 1
+            </div>
+            <details class="rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+              <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between text-xs font-medium hover:bg-[var(--accent)]/60">
+                <span>Buka Bukti Dua Arah (Hal. 49–50)</span>
+                <svg class="chev w-3.5 h-3.5 text-[var(--muted-foreground)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+              </summary>
+              <div class="px-3.5 py-3 border-t border-[var(--card-border)] text-xs leading-relaxed space-y-2">
+                <div><strong>(⇒) Jika a<sup>−1</sup> ada, maka gcd(a, m) = 1:</strong> Tulis <span class="math">a<sup>−1</sup> = t</span>, maka <span class="math">at ≡ 1 (mod m) ⇒ m ∣ (at − 1) ⇒ at − km = 1</span> untuk suatu <span class="math">k ∈ ℤ</span>. Karena <span class="math">gcd(a,m) ∣ a</span> dan <span class="math">gcd(a,m) ∣ m</span>, maka <span class="math">gcd(a,m) ∣ (at − km) = 1</span>. Pembagi positif dari 1 hanyalah 1, jadi <span class="math">gcd(a, m) = 1</span>.</div>
+                <div><strong>(⇐) Jika gcd(a, m) = 1, maka a<sup>−1</sup> ada:</strong> Menurut Teorema Bézout, ada <span class="math">s, t ∈ ℤ</span> sehingga <span class="math">sa + tm = 1 ⇒ as − 1 = m(−t) ⇒ m ∣ (as − 1) ⇒ as ≡ 1 (mod m)</span>. Maka <span class="math">s mod m</span> adalah invers dari <span class="mvar">a</span> modulo <span class="mvar">m</span>! ∎</div>
+              </div>
+            </details>
+          </div>
+
+          <!-- 3 Metode Mencari Invers -->
+          <div class="space-y-3">
+            <h2 class="text-lg font-semibold tracking-tight">3 Cara Mencari Invers Modulo <span class="mvar">m</span> (Hal. 51–55)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs leading-relaxed">
+              <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+                <div class="font-semibold text-sm">1. Brute-Force</div>
+                <p class="text-[var(--muted-foreground)]">Coba <span class="math">x = 0, 1, …, m−1</span> sampai <span class="math">ax mod m = 1</span>. Cocok hanya jika <span class="mvar">m</span> kecil.</p>
+                <div class="p-2.5 rounded-lg bg-[var(--content)] font-mono">
+                  3x ≡ 1 (mod 7):<br/>3·5 = 15 ≡ 1 (mod 7)<br/>⇒ 3⁻¹ ≡ 5 (mod 7)
+                </div>
+              </div>
+              <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+                <div class="font-semibold text-sm">2. Algoritma Euclid (Paling Efisien)</div>
+                <p class="text-[var(--muted-foreground)]">Jalankan Euclid pada <span class="math">(m, a)</span> lalu substitusi balik ke bentuk <span class="math">1 = s·a + t·m</span>. Nilai <span class="math">s mod m</span> adalah <span class="math">a⁻¹</span>.</p>
+                <div class="p-2.5 rounded-lg bg-[var(--content)] font-mono">
+                  7⁻¹ mod 17:<br/>17 = 2·7+3; 7 = 2·3+1<br/>1 = 7 − 2(17−2·7)<br/>= <strong>5</strong>·7 − 2·17 ⇒ 7⁻¹ = 5
+                </div>
+              </div>
+              <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+                <div class="font-semibold text-sm">3. Metode Substitusi <span class="mvar">k</span> (Hal. 55)</div>
+                <p class="text-[var(--muted-foreground)]">Tulis <span class="math">ax − 1 = mk ⇒ x = (mk + 1)/a</span>. Uji <span class="math">k = 0, 1, 2, …</span> sampai hasil <span class="mvar">x</span> bulat!</p>
+                <div class="p-2.5 rounded-lg bg-[var(--content)] font-mono">
+                  4⁻¹ mod 9: x = (9k+1)/4<br/>k=0: 1/4 · k=1: 10/4<br/>k=2: 19/4 · <strong>k=3: 28/4 = 7</strong><br/>⇒ 4⁻¹ ≡ 7 (mod 9)
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Kasus Kongruensi Linier -->
+          <div class="space-y-3">
+            <h2 class="text-lg font-semibold tracking-tight">Cara Pengerjaan Kongruensi Linier <span class="math">ax ≡ b (mod m)</span> (Hal. 56–58)</h2>
+            <p class="text-sm text-[var(--muted-foreground)]">Langkah pertama <strong>selalu</strong> hitung <span class="math font-semibold">d = gcd(a, m)</span>:</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs leading-relaxed">
+              <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2">
+                <div class="font-semibold text-[var(--success)]">Kasus 1: d = 1 (Solusi Unik mod m)</div>
+                <p>Cari invers <span class="math">a⁻¹ mod m</span>, lalu kalikan kedua ruas: <span class="math">x ≡ a⁻¹ · b (mod m)</span>.</p>
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] font-mono">
+                  <strong>3x ≡ 4 (mod 7)</strong> (Hal. 57)<br/>3⁻¹ ≡ 5 (mod 7)<br/>x ≡ 5·4 = 20 ≡ <strong>6 (mod 7)</strong>
+                </div>
+              </div>
+              <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2">
+                <div class="font-semibold text-[var(--link)]">Kasus 2: d &gt; 1 dan d ∣ b (Ada d Solusi)</div>
+                <p>Bagi <span class="math">a, b, m</span> semuanya dengan <span class="mvar">d</span> → dapat <span class="math">x₀ (mod m/d)</span>. Solusi mod <span class="mvar">m</span>: <span class="math">x₀ + k·(m/d)</span> untuk <span class="math">k = 0..d−1</span>.</p>
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] font-mono">
+                  <strong>12x ≡ 3 (mod 15)</strong> (Hal. 58)<br/>d = gcd(12,15)=3, 3∣3!<br/>÷3 ⇒ 4x ≡ 1 (mod 5) ⇒ x ≡ 4 (mod 5)<br/>Mod 15: <strong>x ≡ 4, 9, 14 (mod 15)</strong>
+                </div>
+                <div class="text-[var(--warning)]">Catatan koreksi Hal. 58: slide menulis <span class="font-mono">12·14 = 158</span>, seharusnya <strong>168</strong> (<span class="font-mono">168 = 15·11 + 3 ≡ 3 mod 15</span>).</div>
+              </div>
+              <div class="p-4 rounded-xl bg-[var(--content)] border border-[var(--border)] space-y-2">
+                <div class="font-semibold text-[var(--error)]">Kasus 3: d ∤ b (Tidak Ada Solusi)</div>
+                <p>Jika <span class="math">gcd(a, m)</span> tidak habis membagi <span class="mvar">b</span>, tidak ada satu pun <span class="math">x ∈ ℤ</span> yang memenuhi.</p>
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] font-mono">
+                  <strong>2x ≡ 1 (mod 4)</strong> (Hal. 46)<br/>d = gcd(2,4)=2, 2 ∤ 1<br/>⇒ <strong>Tidak ada solusi</strong><br/>(4k+1 ganjil, tak mungkin = 2x)
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kongruensi Linier di Ring Z_m (Hal. 59-62) -->
+          <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+            <div class="text-sm font-semibold">Menyelesaikan Kongruensi Linier dengan Ring <span class="math">ℤ₄</span> (Hal. 60–62)</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Dalam Ring <span class="math">ℤ₄ = {0, 1, 2, 3}</span>, kita tahu invers aditif (<span class="math">−1 = 3, −2 = 2, −3 = 1</span>) dan invers perkalian (<span class="math">3⁻¹ = 3</span>, sedangkan <span class="math">2⁻¹</span> tidak ada). Kerjakan seperti persamaan aljabar biasa:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono leading-relaxed">
+              <div class="p-3 rounded-lg bg-[var(--content)] space-y-0.5">
+                <div class="font-sans font-semibold text-sm">1. 3x ≡ 2 (mod 4)</div>
+                <div>3⁻¹·3x ≡ 3⁻¹·2 (mod 4)</div>
+                <div>x ≡ 3·2 = 6 ≡ <strong>2 (mod 4)</strong></div>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--content)] space-y-0.5">
+                <div class="font-sans font-semibold text-sm">2. x + 2 ≡ 1 (mod 4)</div>
+                <div>x + 2 − 2 ≡ 1 − 2 (mod 4)</div>
+                <div>x ≡ −1 ≡ <strong>3 (mod 4)</strong></div>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--content)] space-y-0.5">
+                <div class="font-sans font-semibold text-sm">3. 3x + 3 ≡ 1 (mod 4)</div>
+                <div>3x ≡ 1 − 3 = −2 ≡ 2 (mod 4)</div>
+                <div>x ≡ 3⁻¹·2 = 3·2 = 6 ≡ <strong>2 (mod 4)</strong></div>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--content)] space-y-0.5">
+                <div class="font-sans font-semibold text-sm">4. 2x + 3 ≡ 2 (mod 4)</div>
+                <div>2x ≡ 2 − 3 = −1 ≡ 3 (mod 4)</div>
+                <div class="text-[var(--error)] font-sans font-semibold">Tidak ada solusi (2⁻¹ tak ada di ℤ₄; gcd(2,4)=2 ∤ 3)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Solver Interaktif Kongruensi Linier -->
+          <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-sm font-semibold">Solver Interaktif Kongruensi Linier: <span class="math">ax + c ≡ b (mod m)</span></div>
+                <div class="text-xs text-[var(--muted-foreground)]">Masukkan koefisien lalu pilih metode pengerjaan (Algoritma Euclid, Substitusi <span class="mvar">k</span>, atau Cek Brute-Force).</div>
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-xs">
+                <button type="button" class="cong-preset px-2 py-1 rounded border border-[var(--border)] hover:bg-[var(--accent)]" data-a="3" data-c="0" data-b="4" data-m="7">3x ≡ 4 (7)</button>
+                <button type="button" class="cong-preset px-2 py-1 rounded border border-[var(--border)] hover:bg-[var(--accent)]" data-a="12" data-c="0" data-b="3" data-m="15">12x ≡ 3 (15)</button>
+                <button type="button" class="cong-preset px-2 py-1 rounded border border-[var(--border)] hover:bg-[var(--accent)]" data-a="3" data-c="3" data-b="1" data-m="4">3x+3 ≡ 1 (4)</button>
+                <button type="button" class="cong-preset px-2 py-1 rounded border border-[var(--border)] hover:bg-[var(--accent)]" data-a="2" data-c="3" data-b="2" data-m="4">2x+3 ≡ 2 (4)</button>
+                <button type="button" class="cong-preset px-2 py-1 rounded border border-[var(--border)] hover:bg-[var(--accent)]" data-a="7" data-c="0" data-b="1" data-m="17">7x ≡ 1 (17)</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 items-end">
+              <label class="text-xs space-y-1">
+                <span class="text-[var(--muted-foreground)] font-medium"><span class="mvar">a</span></span>
+                <input id="cg-a" type="number" value="12" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm font-mono tabular-nums" />
+              </label>
+              <label class="text-xs space-y-1">
+                <span class="text-[var(--muted-foreground)] font-medium"><span class="mvar">c</span> (opsional)</span>
+                <input id="cg-c" type="number" value="0" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm font-mono tabular-nums" />
+              </label>
+              <label class="text-xs space-y-1">
+                <span class="text-[var(--muted-foreground)] font-medium"><span class="mvar">b</span></span>
+                <input id="cg-b" type="number" value="3" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm font-mono tabular-nums" />
+              </label>
+              <label class="text-xs space-y-1">
+                <span class="text-[var(--muted-foreground)] font-medium">mod <span class="mvar">m</span></span>
+                <input id="cg-m" type="number" min="2" value="15" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-sm font-mono tabular-nums" />
+              </label>
+              <label class="text-xs space-y-1 col-span-2 sm:col-span-1">
+                <span class="text-[var(--muted-foreground)] font-medium">Metode</span>
+                <select id="cg-method" class="w-full px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs">
+                  <option value="euclid">Alg. Euclid</option>
+                  <option value="subk">Substitusi k</option>
+                  <option value="brute">Brute-Force</option>
+                </select>
+              </label>
+            </div>
+            <div id="cg-output" class="space-y-3"></div>
+          </div>
+
+          <div class="flex items-center justify-between pt-4 border-t border-[var(--border)]">
+            <button type="button" data-go="modular" class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] text-xs font-medium">← Bab 5: Modular &amp; Ring ℤₘ</button>
+            <button type="button" data-go="quiz" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 text-xs font-medium">Uji Pemahaman (Kuis) →</button>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MODULE 7: KUIS & LATIHAN INTERAKTIF                       -->
+        <!-- ========================================================= -->
+        <section id="mod-quiz" data-module="quiz" class="module-panel hidden space-y-6 fade-panel">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-[var(--border)] pb-5">
+            <div class="space-y-1.5">
+              <div class="text-xs font-medium text-[var(--muted-foreground)] uppercase tracking-wider">Latihan Terpadu · Bagian 1 &amp; 2</div>
+              <h1 class="text-2xl font-bold tracking-tight">Kuis &amp; Latihan Cara Pengerjaan</h1>
+              <p class="text-sm text-[var(--muted-foreground)]">Uji pemahamanmu dari seluruh topik slide. Setiap soal dilengkapi pembahasan langkah demi langkah!</p>
+            </div>
+            <button type="button" data-complete="quiz" class="complete-btn shrink-0 self-start px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] text-xs font-medium transition-colors whitespace-nowrap">
+              Tandai Selesai
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="text-[var(--muted-foreground)] font-medium">Filter Topik:</span>
+              <select id="quiz-filter" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs">
+                <option value="all">Semua Topik (10 soal)</option>
+                <option value="part1">Bagian 1 saja (Keterbagian, Prima, Basis)</option>
+                <option value="part2">Bagian 2 saja (gcd/lcm, Modular, Kongruensi)</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-3 text-xs">
+              <span id="quiz-score" class="font-mono tabular-nums font-semibold">Skor: 0 / 0</span>
+              <button id="quiz-reset" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--accent)] font-medium">Ulangi Kuis</button>
+            </div>
+          </div>
+
+          <div id="quiz-list" class="space-y-4"></div>
+
+          <div class="flex items-center justify-between pt-4 border-t border-[var(--border)]">
+            <button type="button" data-go="congruence" class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] text-xs font-medium">← Bab 6: Kongruensi Linier</button>
+            <button type="button" data-go="intro" class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] text-xs font-medium">Kembali ke Beranda</button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Ringkasan Rumus (Cheat Sheet) Modal -->
+  <div id="cheatsheet-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div id="cheatsheet-backdrop" class="absolute inset-0 bg-black/50 backdrop-blur-[1px]"></div>
+    <div class="relative w-full max-w-3xl max-h-[85vh] bg-[var(--card)] border border-[var(--border)] rounded-2xl flex flex-col overflow-hidden shadow-xl">
+      <div class="px-5 py-4 border-b border-[var(--border)] flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-semibold">Ringkasan Rumus &amp; Resep Cepat (Cheat Sheet)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Seluruh teorema &amp; langkah pengerjaan Bagian 1 + Bagian 2</p>
+        </div>
+        <button id="close-cheatsheet-btn" type="button" aria-label="Tutup ringkasan rumus"
+          class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-[var(--accent)] text-[var(--muted-foreground)]">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
+        <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-1.5">
+          <div class="font-semibold text-sm">1. Keterbagian &amp; Pembagian</div>
+          <div>• <span class="math">a ∣ b ⇔ ∃k ∈ ℤ, b = k·a</span> (<span class="math">a ≠ 0</span>)</div>
+          <div>• <span class="math">a ∣ b ∧ a ∣ c ⇒ a ∣ (mb + nc)</span></div>
+          <div>• <span class="math">a = d·q + r</span>, dengan <span class="math">0 ≤ r &lt; d</span></div>
+          <div>• Negatif: <span class="math">q = ⌊a/d⌋</span>, <span class="math">r = a − d·q</span> (selalu ≥ 0!)</div>
+          <div>• <span class="math">d ∣ a ⇔ a mod d = 0</span></div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-1.5">
+          <div class="font-semibold text-sm">2. Prima &amp; Basis <span class="mvar">b</span></div>
+          <div>• Prima <span class="math">p &gt; 1</span>: tepat 2 pembagi (1 bukan prima).</div>
+          <div>• Uji prima cukup cek prima <span class="math">≤ ⌊√n⌋</span>.</div>
+          <div>• Basis <span class="mvar">b</span> → 10: <span class="math">∑ a<sub>i</sub> · b<sup>i</sup></span> (mulai <span class="math">i = 0</span> dari kanan).</div>
+          <div>• 10 → Basis <span class="mvar">b</span>: bagi <span class="mvar">b</span> terus sampai <span class="math">q = 0</span>, baca sisa <strong>bawah → atas</strong>.</div>
+          <div>• Heks: A=10, B=11, C=12, D=13, E=14, F=15.</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-1.5">
+          <div class="font-semibold text-sm">3. <span class="math">gcd</span>, <span class="math">lcm</span>, Euclid &amp; Bézout</div>
+          <div>• <span class="math">gcd = ∏ p<sub>i</sub><sup>min(a<sub>i</sub>,b<sub>i</sub>)</sup></span> · <span class="math">lcm = ∏ p<sub>i</sub><sup>max(a<sub>i</sub>,b<sub>i</sub>)</sup></span></div>
+          <div>• <span class="math">a · b = gcd(a, b) · lcm(a, b)</span></div>
+          <div>• Euclid: <span class="math">gcd(a, b) = gcd(b, a mod b)</span></div>
+          <div>• Bézout: <span class="math">gcd(a, b) = sa + tb</span> (substitusi balik)</div>
+          <div>• Relatif prima: <span class="math">gcd(a, b) = 1</span></div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-1.5">
+          <div class="font-semibold text-sm">4. Modular, Ring <span class="math">ℤ<sub>m</sub></span> &amp; Kongruensi</div>
+          <div>• <span class="math">a ≡ b (mod m) ⇔ m ∣ (a − b) ⇔ a mod m = b mod m</span></div>
+          <div>• <span class="math">a⁻¹ mod m</span> ada <span class="math">⇔ gcd(a, m) = 1</span></div>
+          <div>• <span class="math">ax ≡ b (mod m)</span>, mis. <span class="math">d = gcd(a, m)</span>:</div>
+          <div class="pl-2">– <span class="math">d ∤ b</span>: tidak ada solusi.</div>
+          <div class="pl-2">– <span class="math">d = 1</span>: 1 solusi (<span class="math">x ≡ a⁻¹b mod m</span>).</div>
+          <div class="pl-2">– <span class="math">d &gt; 1, d ∣ b</span>: bagi d, dapat <span class="mvar">d</span> solusi mod <span class="mvar">m</span>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- Module Metadata & Navigation ----------
+      const MODULES = [
+        { id: 'intro', section: 'Pengantar', num: '0', title: 'Ringkasan & Motivasi', short: 'Pengantar' },
+        { id: 'divisibility', section: 'Bagian 1 · Dasar Bilangan', num: '1', title: 'Keterbagian & Pembagian', short: '1. Keterbagian' },
+        { id: 'primes', section: 'Bagian 1 · Dasar Bilangan', num: '2', title: 'Bilangan Prima & Uji', short: '2. Prima' },
+        { id: 'bases', section: 'Bagian 1 · Dasar Bilangan', num: '3', title: 'Representasi Basis b', short: '3. Basis b' },
+        { id: 'gcd', section: 'Bagian 2 · Modular & Linier', num: '4', title: 'gcd, lcm & Euclid', short: '4. gcd & Euclid' },
+        { id: 'modular', section: 'Bagian 2 · Modular & Linier', num: '5', title: 'Modular & Ring ℤₘ', short: '5. Ring ℤₘ' },
+        { id: 'congruence', section: 'Bagian 2 · Modular & Linier', num: '6', title: 'Kongruensi Linier', short: '6. Kongruensi' },
+        { id: 'quiz', section: 'Evaluasi', num: '?', title: 'Kuis & Latihan Soal', short: 'Kuis' },
+      ];
+
+      let activeModule = 'intro';
+      let completed = new Set();
+      try {
+        const saved = JSON.parse(localStorage.getItem('tbil_done_v1') || '[]');
+        if (Array.isArray(saved)) completed = new Set(saved);
+      } catch (e) {}
+
+      function saveProgress() {
+        try {
+          localStorage.setItem('tbil_done_v1', JSON.stringify(Array.from(completed)));
+        } catch (e) {}
+      }
+
+      function renderNavs() {
+        const sections = [];
+        MODULES.forEach((m) => {
+          let sec = sections.find((s) => s.name === m.section);
+          if (!sec) { sec = { name: m.section, items: [] }; sections.push(sec); }
+          sec.items.push(m);
+        });
+
+        const buildSidebarHTML = () => sections.map((sec) => `
+          <div class="space-y-1">
+            <div class="px-2 pb-1 text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider">${sec.name}</div>
+            ${sec.items.map((m) => {
+              const isAct = m.id === activeModule;
+              const isDone = completed.has(m.id);
+              return `
+                <button type="button" data-go="${m.id}"
+                  class="nav-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left hover:bg-[var(--accent)]/70 transition-colors ${isAct ? 'active' : 'text-[var(--muted-foreground)]'}">
+                  <span class="nav-num w-5 h-5 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] font-mono text-xs flex items-center justify-center shrink-0">${isDone ? '✓' : m.num}</span>
+                  <span class="truncate text-xs ${isDone && !isAct ? 'text-[var(--foreground)]' : ''}">${m.title}</span>
+                </button>`;
+            }).join('')}
+          </div>
+        `).join('');
+
+        document.getElementById('desktop-nav').innerHTML = buildSidebarHTML();
+        document.getElementById('drawer-nav').innerHTML = buildSidebarHTML();
+
+        document.getElementById('mobile-tabs').innerHTML = MODULES.map((m) => {
+          const isAct = m.id === activeModule;
+          const isDone = completed.has(m.id);
+          return `<button type="button" data-go="${m.id}"
+            class="px-2.5 py-1 rounded-md border text-xs shrink-0 transition-colors ${isAct
+              ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-medium'
+              : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]'}">${isDone ? '✓ ' : ''}${m.short}</button>`;
+        }).join('');
+
+        // Progress bar (exclude intro? or include all 8)
+        const count = completed.size;
+        const pct = Math.round((count / MODULES.length) * 100);
+        const lbl = document.getElementById('progress-label');
+        const bar = document.getElementById('progress-bar');
+        if (lbl) lbl.textContent = `${count}/${MODULES.length} selesai`;
+        if (bar) bar.style.width = `${pct}%`;
+
+        document.querySelectorAll('.complete-btn').forEach((btn) => {
+          const id = btn.getAttribute('data-complete');
+          if (completed.has(id)) {
+            btn.textContent = '✓ Selesai';
+            btn.classList.add('border-[var(--success)]', 'text-[var(--success)]');
+          } else {
+            btn.textContent = 'Tandai Selesai';
+            btn.classList.remove('border-[var(--success)]', 'text-[var(--success)]');
+          }
+        });
+      }
+
+      function goToModule(id) {
+        if (!MODULES.some((m) => m.id === id)) return;
+        activeModule = id;
+        document.querySelectorAll('.module-panel').forEach((p) => {
+          p.classList.toggle('hidden', p.getAttribute('data-module') !== id);
+        });
+        renderNavs();
+        document.getElementById('mobile-drawer').classList.add('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Event delegation for navigation & complete toggles
+      document.addEventListener('click', (e) => {
+        const goEl = e.target.closest('[data-go]');
+        if (goEl) {
+          goToModule(goEl.getAttribute('data-go'));
+          return;
+        }
+        const compEl = e.target.closest('[data-complete]');
+        if (compEl) {
+          const id = compEl.getAttribute('data-complete');
+          if (completed.has(id)) completed.delete(id);
+          else completed.add(id);
+          saveProgress();
+          renderNavs();
+          return;
+        }
+        const langBtn = e.target.closest('.lang-btn');
+        if (langBtn) {
+          const groupWrap = langBtn.closest('.code-lang-tabs');
+          if (!groupWrap) return;
+          const group = groupWrap.getAttribute('data-group');
+          const lang = langBtn.getAttribute('data-lang');
+          groupWrap.querySelectorAll('.lang-btn').forEach((b) => {
+            b.classList.toggle('bg-[var(--accent)]', b === langBtn);
+            b.classList.toggle('font-medium', b === langBtn);
+          });
+          const codeContainer = document.querySelector(`[data-code-group="${group}"]`);
+          if (codeContainer) {
+            codeContainer.querySelectorAll('pre[data-lang]').forEach((pre) => {
+              pre.classList.toggle('hidden', pre.getAttribute('data-lang') !== lang);
+            });
+          }
+        }
+      });
+
+      // Mobile drawer
+      const drawer = document.getElementById('mobile-drawer');
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => drawer.classList.remove('hidden'));
+      document.getElementById('close-drawer-btn').addEventListener('click', () => drawer.classList.add('hidden'));
+      document.getElementById('mobile-drawer-backdrop').addEventListener('click', () => drawer.classList.add('hidden'));
+
+      // Cheat sheet modal
+      const csModal = document.getElementById('cheatsheet-modal');
+      document.getElementById('open-cheatsheet-btn').addEventListener('click', () => csModal.classList.remove('hidden'));
+      document.getElementById('close-cheatsheet-btn').addEventListener('click', () => csModal.classList.add('hidden'));
+      document.getElementById('cheatsheet-backdrop').addEventListener('click', () => csModal.classList.add('hidden'));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          csModal.classList.add('hidden');
+          drawer.classList.add('hidden');
+        }
+      });
+
+      // ---------- Helper Math Functions ----------
+      function mathMod(a, m) {
+        return ((a % m) + m) % m;
+      }
+      function mathDiv(a, d) {
+        return Math.floor(a / d);
+      }
+      function gcd(a, b) {
+        let x = Math.abs(a), y = Math.abs(b);
+        while (y !== 0) {
+          const r = x % y;
+          x = y;
+          y = r;
+        }
+        return x;
+      }
+      function extendedEuclid(a, b) {
+        // Returns { g, x, y } such that a*x + b*y = g (for non-negative or signed ints)
+        if (b === 0) return { g: Math.abs(a), x: a < 0 ? -1 : 1, y: 0 };
+        const res = extendedEuclid(b, mathMod(a, b));
+        const q = Math.floor(a / b);
+        return { g: res.g, x: res.y, y: res.x - q * res.y };
+      }
+      function fmtSigned(n) {
+        return n < 0 ? `(${n})` : `${n}`;
+      }
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      // ---------- Tool 1: Interactive div & mod Calculator ----------
+      function renderDivMod() {
+        const a = parseInt(document.getElementById('dm-a').value, 10);
+        const d = parseInt(document.getElementById('dm-d').value, 10);
+        const out = document.getElementById('dm-output');
+        if (Number.isNaN(a) || Number.isNaN(d) || d <= 0) {
+          out.innerHTML = `<div class="p-3 rounded-lg bg-[var(--content)] text-xs text-[var(--error)]">Masukkan bilangan bulat <span class="mvar">a</span> yang valid dan pembagi <span class="mvar">d &gt; 0</span>.</div>`;
+          return;
+        }
+        const q = mathDiv(a, d);
+        const r = a - d * q;
+        const cRem = a % d; // JS/C/C++/Java remainder
+        const cQuot = Math.trunc(a / d);
+        const rawDiv = (a / d).toFixed(4).replace(/\.?0+$/, '');
+        const divides = r === 0;
+
+        // Number line SVG showing d*q <= a < d*(q+1)
+        const left = d * q;
+        const right = d * (q + 1);
+        const pad = d * 0.25;
+        const minV = left - pad;
+        const maxV = right + pad;
+        const toX = (v) => 36 + ((v - minV) / (maxV - minV)) * 448;
+        const xLeft = toX(left);
+        const xA = toX(a);
+        const xRight = toX(right);
+
+        out.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+              <div class="text-[var(--muted-foreground)]">Bentuk Teorema Pembagian</div>
+              <div class="font-mono text-sm font-semibold mt-0.5 tabular-nums">${a} = ${d} · ${fmtSigned(q)} + ${r}</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+              <div class="text-[var(--muted-foreground)]">Hasil Bagi (<span class="math">a div d</span>)</div>
+              <div class="font-mono text-sm font-semibold mt-0.5 tabular-nums">${q}</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+              <div class="text-[var(--muted-foreground)]">Sisa (<span class="math">a mod d</span>)</div>
+              <div class="font-mono text-sm font-semibold mt-0.5 tabular-nums">${r} <span class="text-xs font-sans font-normal ${divides ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${divides ? '(habis membagi!)' : `(0 ≤ ${r} &lt; ${d})`}</span></div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+            <div class="text-xs font-semibold">Langkah Pengerjaan:</div>
+            <ol class="list-decimal list-inside text-xs text-[var(--muted-foreground)] space-y-1 font-mono">
+              <li>Hitung pembagian nyata: ${a} / ${d} = ${rawDiv}</li>
+              <li>Ambil fungsi lantai (ke kiri): q = ⌊${rawDiv}⌋ = <strong class="text-[var(--foreground)]">${q}</strong></li>
+              <li>Hitung sisa: r = ${a} − ${d}·${fmtSigned(q)} = ${a} − ${fmtSigned(d * q)} = <strong class="text-[var(--foreground)]">${r}</strong></li>
+            </ol>
+            <div class="pt-2 border-t border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">
+              <strong>Perbandingan bahasa pemrograman:</strong> Python <code class="font-mono">${a} // ${d} = ${q}, ${a} % ${d} = ${r}</code>
+              &nbsp;·&nbsp; C/C++/Java/JS <code class="font-mono">${a} / ${d} = ${cQuot}, ${a} % ${d} = ${cRem}</code>
+              ${cRem !== r ? `<span class="text-[var(--warning)] font-medium"> (berbeda karena ${a} negatif!)</span>` : ''}
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <svg viewBox="0 0 520 88" class="w-full min-w-[340px] h-auto" role="img" aria-label="Garis bilangan posisi a di antara kelipatan d">
+              <line x1="20" y1="46" x2="500" y2="46" stroke="var(--border)" stroke-width="2"/>
+              <line x1="${xLeft}" y1="46" x2="${xA}" y2="46" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="${xLeft}" cy="46" r="5" fill="var(--muted-foreground)"/>
+              <circle cx="${xRight}" cy="46" r="5" fill="var(--muted-foreground)"/>
+              <circle cx="${xA}" cy="46" r="6.5" fill="var(--primary)"/>
+              <text x="${xLeft}" y="70" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">${left} (${d}·${q})</text>
+              <text x="${xRight}" y="70" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">${right} (${d}·${q + 1})</text>
+              <text x="${xA}" y="22" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">a = ${a}</text>
+              ${r > 0 ? `<text x="${(xLeft + xA) / 2}" y="38" text-anchor="middle" font-size="12" font-weight="600" fill="var(--primary)">r = ${r}</text>` : ''}
+            </svg>
+          </div>
+        `;
+      }
+      document.getElementById('dm-calc').addEventListener('click', renderDivMod);
+      document.getElementById('dm-a').addEventListener('input', renderDivMod);
+      document.getElementById('dm-d').addEventListener('input', renderDivMod);
+      document.querySelectorAll('.dm-preset').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.getElementById('dm-a').value = b.getAttribute('data-a');
+          document.getElementById('dm-d').value = b.getAttribute('data-d');
+          renderDivMod();
+        });
+      });
+
+      // ---------- Tool 2: Primality Testing & Factorization ----------
+      function isPrimeNum(n) {
+        if (n < 2) return false;
+        const lim = Math.floor(Math.sqrt(n));
+        for (let i = 2; i <= lim; i++) if (n % i === 0) return false;
+        return true;
+      }
+
+      function renderPrime() {
+        const n = parseInt(document.getElementById('prime-n').value, 10);
+        const out = document.getElementById('prime-output');
+        if (Number.isNaN(n) || n < 1 || n > 10000000) {
+          out.innerHTML = `<div class="p-3 rounded-lg bg-[var(--content)] text-xs text-[var(--error)]">Masukkan bilangan bulat positif <span class="mvar">n</span> antara 1 sampai 10.000.000.</div>`;
+          return;
+        }
+        if (n === 1) {
+          out.innerHTML = `<div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs"><strong>1 bukan bilangan prima maupun komposit</strong> karena hanya memiliki satu pembagi positif (yaitu 1).</div>`;
+          return;
+        }
+        const limit = Math.floor(Math.sqrt(n));
+        // Count Algo 1 and Algo 2 iterations
+        let iter2 = 0;
+        let firstDiv = null;
+        for (let i = 2; i <= limit; i++) {
+          iter2++;
+          if (n % i === 0) { firstDiv = i; break; }
+        }
+        const isP = firstDiv === null;
+        const worstAlgo1 = Math.max(1, n - 2);
+        const worstAlgo2 = Math.max(1, limit - 1);
+        const iter1 = isP ? worstAlgo1 : (firstDiv - 1);
+
+        // Prime factorization steps
+        const steps = [];
+        const factors = {};
+        let cur = n;
+        let d = 2;
+        while (d * d <= cur) {
+          while (cur % d === 0) {
+            steps.push(`${cur} = ${d} × ${cur / d}`);
+            factors[d] = (factors[d] || 0) + 1;
+            cur = cur / d;
+          }
+          d = d === 2 ? 3 : d + 2;
+        }
+        if (cur > 1) factors[cur] = (factors[cur] || 0) + 1;
+
+        const factorStr = Object.entries(factors)
+          .map(([p, e]) => (e > 1 ? `${p}<sup>${e}</sup>` : `${p}`))
+          .join(' · ');
+
+        // Sample primes <= limit (cap list for display)
+        const candPrimes = [];
+        for (let i = 2; i <= Math.min(limit, 100); i++) {
+          if (isPrimeNum(i)) candPrimes.push(i);
+        }
+
+        const pct2 = Math.max(2, Math.min(100, (worstAlgo2 / worstAlgo1) * 100));
+
+        out.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+              <div class="text-[var(--muted-foreground)]">Status</div>
+              <div class="text-sm font-bold mt-0.5 ${isP ? 'text-[var(--success)]' : 'text-[var(--link)]'}">${isP ? 'BILANGAN PRIMA' : 'KOMPOSIT'}</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+              <div class="text-[var(--muted-foreground)]">Batas Uji <span class="math">⌊√${n}⌋</span></div>
+              <div class="font-mono text-sm font-semibold mt-0.5 tabular-nums">${limit}</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+              <div class="text-[var(--muted-foreground)]">Faktorisasi Prima</div>
+              <div class="font-mono text-sm font-semibold mt-0.5 tabular-nums">${factorStr}</div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-2 text-xs">
+            <div><strong>Langkah Pengerjaan:</strong> ${isP
+              ? `Tidak ada pembagi bulat antara 2 sampai ⌊√${n}⌋ = ${limit} (iterasi aktual Algo 2: <strong>${iter2}</strong>). Prima kandidat ≤ ${Math.min(limit, 100)}: <span class="font-mono">${candPrimes.join(', ')}${limit > 100 ? ', …' : ''}</span>.`
+              : `Ditemukan pembagi terkecil <strong>${firstDiv}</strong> (≤ ${limit}). Dilanjutkan pembagian berulang:`}
+            </div>
+            ${!isP ? `<div class="font-mono pl-3 space-y-0.5 text-[var(--muted-foreground)]">${steps.map((s) => `<div>${s}</div>`).join('')}<div>⇒ Faktorisasi unik: <strong class="text-[var(--foreground)]">${factorStr}</strong></div></div>` : ''}
+          </div>
+
+          <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-2 text-xs">
+            <div class="font-semibold">Perbandingan Kasus Terburuk Iterasi (Uji Primalitas n = ${n})</div>
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2">
+                <span class="w-24 shrink-0 text-[var(--muted-foreground)]">Algo 1 (n−2)</span>
+                <div class="flex-1 h-3 rounded bg-[var(--border)] overflow-hidden">
+                  <div class="h-full bg-[var(--chart-2)]" style="width:100%"></div>
+                </div>
+                <span class="w-24 text-right font-mono tabular-nums">${worstAlgo1.toLocaleString('id-ID')}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-24 shrink-0 text-[var(--muted-foreground)]">Algo 2 (⌊√n⌋−1)</span>
+                <div class="flex-1 h-3 rounded bg-[var(--border)] overflow-hidden">
+                  <div class="h-full bg-[var(--success)]" style="width:${pct2.toFixed(2)}%"></div>
+                </div>
+                <span class="w-24 text-right font-mono tabular-nums">${worstAlgo2.toLocaleString('id-ID')}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      document.getElementById('prime-calc').addEventListener('click', renderPrime);
+      document.querySelectorAll('.prime-preset').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.getElementById('prime-n').value = b.getAttribute('data-n');
+          renderPrime();
+        });
+      });
+
+      // Challenging problem prime range simulator
+      function runPrimeRange() {
+        const a = parseInt(document.getElementById('cp-prime-a').value, 10);
+        const b = parseInt(document.getElementById('cp-prime-b').value, 10);
+        const res = document.getElementById('cp-prime-res');
+        if (Number.isNaN(a) || Number.isNaN(b) || a < 1 || b < 1 || Math.abs(a - b) > 5000) {
+          res.textContent = 'Gunakan bilangan 1–5000.';
+          return;
+        }
+        const lo = Math.min(a, b), hi = Math.max(a, b);
+        const arr = [];
+        for (let x = lo; x <= hi; x++) if (isPrimeNum(x)) arr.push(x);
+        res.textContent = arr.length ? `Output: ${arr.slice(0, 40).join(', ')}${arr.length > 40 ? `, … (${arr.length} prima)` : ''}` : 'Output: (tidak ada prima)';
+      }
+      document.getElementById('cp-prime-run').addEventListener('click', runPrimeRange);
+
+      // ---------- Tool 3: Base Converter ----------
+      const DIGITS = '0123456789ABCDEF';
+      function renderBase() {
+        const raw = document.getElementById('base-val').value.trim().toUpperCase().replace(/\s+/g, '');
+        const from = parseInt(document.getElementById('base-from').value, 10);
+        const to = parseInt(document.getElementById('base-to').value, 10);
+        const out = document.getElementById('base-output');
+
+        if (!raw) { out.innerHTML = ''; return; }
+        const validChars = DIGITS.slice(0, from);
+        for (const ch of raw) {
+          if (!validChars.includes(ch)) {
+            out.innerHTML = `<div class="p-3 rounded-lg bg-[var(--content)] text-xs text-[var(--error)]">Digit <strong>${escapeHTML(ch)}</strong> tidak valid untuk basis ${from}. Digit yang diizinkan: <span class="font-mono">${validChars.split('').join(', ')}</span>.</div>`;
+            return;
+          }
+        }
+        const dec = parseInt(raw, from);
+        if (!Number.isSafeInteger(dec) || dec < 0) {
+          out.innerHTML = `<div class="p-3 rounded-lg bg-[var(--content)] text-xs text-[var(--error)]">Nilai terlalu besar untuk ditampilkan secara eksak.</div>`;
+          return;
+        }
+        const converted = dec.toString(to).toUpperCase();
+        const bin = dec.toString(2);
+        const oct = dec.toString(8);
+        const hex = dec.toString(16).toUpperCase();
+
+        // Step A: from -> 10 (if from !== 10)
+        let stepA = '';
+        if (from !== 10) {
+          const chars = raw.split('');
+          const terms = chars.map((ch, idx) => {
+            const val = DIGITS.indexOf(ch);
+            const p = chars.length - 1 - idx;
+            return `${val}·${from}<sup>${p}</sup>`;
+          });
+          const nums = chars.map((ch, idx) => DIGITS.indexOf(ch) * Math.pow(from, chars.length - 1 - idx));
+          stepA = `
+            <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1 text-xs">
+              <div class="font-semibold">Langkah 1 · Konversi (${raw})<sub>${from}</sub> → Desimal (basis 10)</div>
+              <div class="font-mono leading-relaxed break-words">= ${terms.join(' + ')}</div>
+              <div class="font-mono leading-relaxed text-[var(--muted-foreground)]">= ${nums.join(' + ')} = <strong class="text-[var(--foreground)]">${dec}</strong></div>
+            </div>`;
+        }
+
+        // Step B: 10 -> to (if to !== 10)
+        let stepB = '';
+        if (to !== 10) {
+          const rows = [];
+          if (dec === 0) {
+            rows.push({ cur: 0, q: 0, r: 0, sym: '0' });
+          } else {
+            let cur = dec;
+            while (cur > 0) {
+              const q = Math.floor(cur / to);
+              const r = cur % to;
+              rows.push({ cur, q, r, sym: DIGITS[r] });
+              cur = q;
+            }
+          }
+          stepB = `
+            <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-2 text-xs">
+              <div class="font-semibold">Langkah ${from !== 10 ? '2' : '1'} · Convert(${dec}, ${to}) — Bagi Berulang &amp; Baca Sisa Bawah → Atas</div>
+              <div class="font-mono space-y-0.5 leading-relaxed">
+                ${rows.map((row, idx) => `<div>${row.cur} = ${to} · ${row.q} + <strong class="text-[var(--primary)]">${row.r}</strong>${row.r >= 10 ? ` (=${row.sym})` : ''} <span class="text-[var(--muted-foreground)]">&nbsp;← a<sub>${idx}</sub></span></div>`).join('')}
+              </div>
+              <div class="pt-1 border-t border-[var(--card-border)]">Baca sisa dari bawah ke atas: <strong class="font-mono">(${converted})<sub>${to}</sub></strong></div>
+            </div>`;
+        }
+
+        out.innerHTML = `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <div class="p-3 rounded-lg bg-[var(--content)] border ${to === 2 ? 'border-[var(--primary)]' : 'border-[var(--card-border)]'}">
+              <div class="text-[var(--muted-foreground)]">Biner (2)</div>
+              <div class="font-mono text-xs sm:text-sm font-semibold mt-0.5 break-all">${bin.replace(/(.{4})(?=.)/g, '$1 ')}</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--content)] border ${to === 8 ? 'border-[var(--primary)]' : 'border-[var(--card-border)]'}">
+              <div class="text-[var(--muted-foreground)]">Oktal (8)</div>
+              <div class="font-mono text-sm font-semibold mt-0.5 tabular-nums">${oct}</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--content)] border ${to === 10 ? 'border-[var(--primary)]' : 'border-[var(--card-border)]'}">
+              <div class="text-[var(--muted-foreground)]">Desimal (10)</div>
+              <div class="font-mono text-sm font-semibold mt-0.5 tabular-nums">${dec}</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--content)] border ${to === 16 ? 'border-[var(--primary)]' : 'border-[var(--card-border)]'}">
+              <div class="text-[var(--muted-foreground)]">Heksadesimal (16)</div>
+              <div class="font-mono text-sm font-semibold mt-0.5 tabular-nums">${hex}</div>
+            </div>
+          </div>
+          ${stepA}
+          ${stepB}
+          ${from === to ? `<div class="text-xs text-[var(--muted-foreground)]">Basis asal dan tujuan sama (${from}). Pilih basis tujuan berbeda untuk melihat langkah konversi.</div>` : ''}
+        `;
+      }
+      document.getElementById('base-val').addEventListener('input', renderBase);
+      document.getElementById('base-from').addEventListener('change', renderBase);
+      document.getElementById('base-to').addEventListener('change', renderBase);
+      document.querySelectorAll('.base-preset').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.getElementById('base-val').value = b.getAttribute('data-val');
+          document.getElementById('base-from').value = b.getAttribute('data-from');
+          document.getElementById('base-to').value = b.getAttribute('data-to');
+          renderBase();
+        });
+      });
+
+      // ---------- Tool 4: Euclid, Back-Substitution Bézout & lcm ----------
+      function buildEuclidSteps(A, B) {
+        // Assumes A >= B >= 0, not both 0
+        const eqs = [];
+        let x = A, y = B;
+        while (y !== 0) {
+          const q = Math.floor(x / y);
+          const r = x % y;
+          eqs.push({ x, y, q, r });
+          x = y; y = r;
+        }
+        return { g: x, eqs };
+      }
+
+      function buildBackSubLines(A, B) {
+        // Return readable back-substitution matching the lecture slide style
+        const { g, eqs } = buildEuclidSteps(A, B);
+        const nonZero = eqs.filter((e) => e.r > 0);
+        if (nonZero.length === 0) {
+          // B divides A directly
+          if (B === 0) return { g, lines: [`${g} = 1·${A} + 0·0`], s: 1, t: 0 };
+          return { g, lines: [`${g} = 0·${A} + 1·${B}`], s: 0, t: 1 };
+        }
+        const lines = [];
+        const lastIdx = nonZero.length - 1;
+        let cur = nonZero[lastIdx];
+        // Maintain representation: g = c1 * cur.x + c2 * cur.y
+        let c1 = 1;
+        let c2 = -cur.q;
+        lines.push(`${g} = ${cur.x} − ${cur.q}·${cur.y}  (dari pers. ${lastIdx + 1})`);
+
+        for (let i = lastIdx - 1; i >= 0; i--) {
+          const eq = nonZero[i]; // eq.x = eq.q * eq.y + eq.r, and eq.r === cur.y
+          const prevY = cur.y;
+          const prevX = cur.x; // eq.y === prevX
+          const signC2 = c2 >= 0 ? '+' : '−';
+          const absC2 = Math.abs(c2);
+          lines.push(`  = ${c1}·${prevX} ${signC2} ${absC2}·(${eq.x} − ${eq.q}·${eq.y})  (dari pers. ${i + 1})`);
+          const newC1 = c2;
+          const newC2 = c1 - c2 * eq.q;
+          const signNewC2 = newC2 >= 0 ? '+' : '−';
+          lines.push(`  = ${newC1}·${eq.x} ${signNewC2} ${Math.abs(newC2)}·${eq.y}`);
+          c1 = newC1;
+          c2 = newC2;
+          cur = eq;
+        }
+        return { g, lines, s: c1, t: c2 };
+      }
+
+      function renderEuclid() {
+        const aIn = parseInt(document.getElementById('eu-a').value, 10);
+        const bIn = parseInt(document.getElementById('eu-b').value, 10);
+        const out = document.getElementById('eu-output');
+        if (Number.isNaN(aIn) || Number.isNaN(bIn) || (aIn === 0 && bIn === 0)) {
+          out.innerHTML = `<div class="p-3 rounded-lg bg-[var(--content)] text-xs text-[var(--error)]">Masukkan dua bilangan bulat yang tidak keduanya nol.</div>`;
+          return;
+        }
+        const absA = Math.abs(aIn), absB = Math.abs(bIn);
+        const swapped = absA < absB;
+        const big = swapped ? absB : absA;
+        const small = swapped ? absA : absB;
+        const { g, eqs } = buildEuclidSteps(big, small);
+        const back = buildBackSubLines(big, small);
+
+        // Adjust coefficients back to original (aIn, bIn)
+        let sA = swapped ? back.t : back.s;
+        let tB = swapped ? back.s : back.t;
+        if (aIn < 0) sA = -sA;
+        if (bIn < 0) tB = -tB;
+
+        const lcmVal = (absA === 0 || absB === 0) ? null : (absA / g) * absB;
+        const coprime = g === 1;
+
+        out.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+              <div class="text-[var(--muted-foreground)]">FPB (<span class="math">gcd(${aIn}, ${bIn})</span>)</div>
+              <div class="font-mono text-base font-bold mt-0.5 tabular-nums">${g}</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+              <div class="text-[var(--muted-foreground)]">KPK (<span class="math">lcm</span>)</div>
+              <div class="font-mono text-base font-bold mt-0.5 tabular-nums">${lcmVal !== null ? lcmVal.toLocaleString('id-ID') : 'tidak terdefinisi (ada 0)'}</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+              <div class="text-[var(--muted-foreground)]">Relatif Prima?</div>
+              <div class="text-sm font-bold mt-0.5 ${coprime ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${coprime ? 'YA (gcd = 1)' : 'TIDAK'}</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1.5">
+              <div class="font-semibold">Langkah 1 · Pembagian Algoritma Euclid</div>
+              <div class="font-mono space-y-0.5 leading-relaxed">
+                ${eqs.map((e, i) => `<div>(${i + 1}) ${e.x} = ${e.q} · ${e.y} + <strong class="${e.r === g ? 'text-[var(--success)]' : e.r === 0 ? 'text-[var(--muted-foreground)]' : 'text-[var(--primary)]'}">${e.r}</strong></div>`).join('')}
+              </div>
+              <div class="text-[var(--muted-foreground)] pt-1 border-t border-[var(--card-border)]">Sisa tak-nol terakhir (atau pembagi terakhir jika langsung habis) = <strong class="text-[var(--foreground)]">${g}</strong>.</div>
+            </div>
+
+            <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1.5">
+              <div class="font-semibold">Langkah 2 · Substitusi Balik (Teorema Bézout)</div>
+              <div class="font-mono space-y-0.5 leading-relaxed overflow-x-auto">
+                ${back.lines.map((l) => `<div class="whitespace-pre">${escapeHTML(l)}</div>`).join('')}
+              </div>
+              <div class="pt-1 border-t border-[var(--card-border)] font-mono">
+                Cek: <strong>${sA}</strong>·${fmtSigned(aIn)} + <strong>${tB}</strong>·${fmtSigned(bIn)} = <strong>${sA * aIn + tB * bIn}</strong> ✓
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      document.getElementById('eu-calc').addEventListener('click', renderEuclid);
+      document.querySelectorAll('.euclid-preset').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.getElementById('eu-a').value = b.getAttribute('data-a');
+          document.getElementById('eu-b').value = b.getAttribute('data-b');
+          renderEuclid();
+        });
+      });
+
+      // ---------- Tool 5: Interactive Cayley Tables for Ring Z_m ----------
+      function renderZm() {
+        const m = parseInt(document.getElementById('zm-m').value, 10);
+        const wrap = document.getElementById('zm-tables');
+        const summary = document.getElementById('zm-summary');
+
+        function makeTable(opSymbol, fn, markInv) {
+          const head = `<tr><th class="p-2 border-b border-r border-[var(--border)] bg-[var(--content)] font-mono">${opSymbol}<sub>${m}</sub></th>${Array.from({ length: m }, (_, j) => `<th class="p-2 border-b border-[var(--border)] bg-[var(--content)] font-mono text-[var(--muted-foreground)]" data-col="${j}">${j}</th>`).join('')}</tr>`;
+          const rows = Array.from({ length: m }, (_, i) => {
+            const cells = Array.from({ length: m }, (_, j) => {
+              const val = fn(i, j);
+              const invClass = markInv && val === 1 ? 'cayley-inv text-[var(--success)]' : '';
+              return `<td class="p-2 text-center font-mono tabular-nums cayley-cell cursor-default ${invClass}" data-r="${i}" data-c="${j}" data-op="${opSymbol}">${val}</td>`;
+            }).join('');
+            return `<tr><th class="p-2 border-r border-[var(--border)] bg-[var(--content)] font-mono text-[var(--muted-foreground)]" data-row="${i}">${i}</th>${cells}</tr>`;
+          }).join('');
+          return `
+            <div class="rounded-xl border border-[var(--border)] overflow-x-auto bg-[var(--card)]">
+              <div class="px-3 py-2 text-xs font-semibold border-b border-[var(--border)] bg-[var(--content)]">${opSymbol === '+' ? 'Tabel Penjumlahan' : 'Tabel Perkalian'} pada ℤ<sub>${m}</sub></div>
+              <table class="w-full text-xs border-collapse cayley-table" data-op="${opSymbol}">
+                <thead>${head}</thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>`;
+        }
+
+        wrap.innerHTML = makeTable('+', (a, b) => (a + b) % m, false) + makeTable('·', (a, b) => (a * b) % m, true);
+
+        wrap.querySelectorAll('td.cayley-cell').forEach((td) => {
+          td.addEventListener('mouseenter', () => {
+            const tbl = td.closest('table');
+            const r = td.getAttribute('data-r');
+            const c = td.getAttribute('data-c');
+            tbl.querySelectorAll('.cayley-hi, .cayley-target').forEach((el) => el.classList.remove('cayley-hi', 'cayley-target'));
+            tbl.querySelectorAll(`td[data-r="${r}"], td[data-c="${c}"], th[data-row="${r}"], th[data-col="${c}"]`).forEach((el) => el.classList.add('cayley-hi'));
+            td.classList.add('cayley-target');
+          });
+          td.addEventListener('mouseleave', () => {
+            const tbl = td.closest('table');
+            tbl.querySelectorAll('.cayley-hi, .cayley-target').forEach((el) => el.classList.remove('cayley-hi', 'cayley-target'));
+          });
+        });
+
+        const units = [];
+        for (let a = 1; a < m; a++) if (gcd(a, m) === 1) units.push(a);
+        const addInvs = Array.from({ length: m }, (_, a) => `${a}↦${(m - a) % m}`).join(', ');
+        summary.innerHTML = `
+          <div><strong>Invers aditif di ℤ<sub>${m}</sub>:</strong> <span class="font-mono">${addInvs}</span></div>
+          <div class="mt-1"><strong>Elemen dengan invers perkalian (gcd(a, ${m}) = 1):</strong> <span class="font-mono text-[var(--success)] font-semibold">{${units.join(', ')}}</span> (${units.length} elemen${isPrimeNum(m) ? ' — semua elemen tak nol punya invers karena ' + m + ' prima!' : ''}).</div>
+        `;
+      }
+      document.getElementById('zm-m').addEventListener('change', renderZm);
+
+      // ---------- Tool 6: Linear Congruence Solver ----------
+      function renderCongruence() {
+        const a = parseInt(document.getElementById('cg-a').value, 10);
+        const c = parseInt(document.getElementById('cg-c').value, 10) || 0;
+        const b = parseInt(document.getElementById('cg-b').value, 10);
+        const m = parseInt(document.getElementById('cg-m').value, 10);
+        const method = document.getElementById('cg-method').value;
+        const out = document.getElementById('cg-output');
+
+        if (Number.isNaN(a) || Number.isNaN(b) || Number.isNaN(m) || m < 2) {
+          out.innerHTML = `<div class="p-3 rounded-lg bg-[var(--content)] text-xs text-[var(--error)]">Masukkan nilai <span class="mvar">a, b</span> valid dan modulus <span class="mvar">m ≥ 2</span>.</div>`;
+          return;
+        }
+
+        const rhs = b - c;
+        const rhsMod = mathMod(rhs, m);
+        const aMod = mathMod(a, m);
+        const d = gcd(aMod, m);
+
+        const eqLabel = c === 0
+          ? `${a}x ≡ ${b} (mod ${m})`
+          : `${a}x ${c > 0 ? '+ ' + c : '− ' + Math.abs(c)} ≡ ${b} (mod ${m})`;
+
+        const simplifyNote = c !== 0
+          ? `<div><strong>Langkah 0 · Sederhanakan konstanta:</strong> tambahkan ${fmtSigned(-c)} ke kedua ruas ⇒ <span class="font-mono">${a}x ≡ ${b} − ${fmtSigned(c)} = ${rhs} ≡ <strong>${rhsMod} (mod ${m})</strong></span></div>`
+          : '';
+
+        if (aMod === 0) {
+          if (rhsMod === 0) {
+            out.innerHTML = `<div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs space-y-1">${simplifyNote}<div>Karena <span class="font-mono">${a} ≡ 0 (mod ${m})</span> dan ruas kanan <span class="font-mono">≡ 0 (mod ${m})</span>, maka <strong>semua x ∈ ℤ</strong> memenuhi!</div></div>`;
+          } else {
+            out.innerHTML = `<div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs space-y-1">${simplifyNote}<div class="text-[var(--error)] font-semibold">Tidak ada solusi!</div><div>Karena <span class="font-mono">${a}x ≡ 0 ≢ ${rhsMod} (mod ${m})</span>.</div></div>`;
+          }
+          return;
+        }
+
+        if (rhsMod % d !== 0) {
+          out.innerHTML = `
+            <div class="p-4 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs space-y-2">
+              <div class="font-semibold text-[var(--error)] text-sm">Tidak Ada Solusi untuk ${eqLabel}</div>
+              ${simplifyNote}
+              <div><strong>Cek syarat keberadaan solusi:</strong> Hitung <span class="font-mono">d = gcd(${aMod}, ${m}) = <strong>${d}</strong></span>.</div>
+              <div>Apakah <span class="math">${d} ∣ ${rhsMod}</span>? <span class="text-[var(--error)] font-semibold">TIDAK</span> (sisa <span class="font-mono">${rhsMod % d} ≠ 0</span>). Maka tidak ada <span class="math">x ∈ ℤ</span> yang memenuhi (dan <span class="math">${aMod}⁻¹</span> tidak ada di <span class="math">ℤ<sub>${m}</sub></span>).</div>
+            </div>`;
+          return;
+        }
+
+        // Reduced congruence: a1 * x ≡ b1 (mod m1)
+        const a1 = aMod / d;
+        const b1 = rhsMod / d;
+        const m1 = m / d;
+        const eg = extendedEuclid(a1, m1);
+        const inv = mathMod(eg.x, m1);
+        const x0 = mathMod(inv * b1, m1);
+        const sols = [];
+        for (let k = 0; k < d; k++) sols.push(x0 + k * m1);
+
+        let invMethodHTML = '';
+        if (method === 'euclid') {
+          const big = Math.max(m1, a1), small = Math.min(m1, a1);
+          const back = buildBackSubLines(big, small);
+          const sA1 = m1 >= a1 ? back.t : back.s;
+          invMethodHTML = `
+            <div class="space-y-1">
+              <div class="font-semibold">Cari invers ${a1}⁻¹ mod ${m1} dengan Algoritma Euclid:</div>
+              <div class="font-mono text-[var(--muted-foreground)] space-y-0.5 overflow-x-auto">
+                ${back.lines.map((l) => `<div class="whitespace-pre">${escapeHTML(l)}</div>`).join('')}
+              </div>
+              <div>Koefisien untuk ${a1} adalah <span class="font-mono">${sA1} ≡ <strong>${inv} (mod ${m1})</strong></span> ⇒ <span class="font-mono">${a1}⁻¹ ≡ <strong>${inv} (mod ${m1})</strong></span>.</div>
+            </div>`;
+        } else if (method === 'subk') {
+          const kSteps = [];
+          let foundK = 0;
+          for (let k = 0; k < a1; k++) {
+            const num = m1 * k + 1;
+            const ok = num % a1 === 0;
+            kSteps.push(`k=${k}: (${m1}·${k}+1)/${a1} = ${num}/${a1}${ok ? ` = <strong>${num / a1} ∈ ℤ ✓</strong>` : ' ∉ ℤ'}`);
+            if (ok) { foundK = k; break; }
+          }
+          invMethodHTML = `
+            <div class="space-y-1">
+              <div class="font-semibold">Cari invers ${a1}⁻¹ mod ${m1} dengan Metode Substitusi k:</div>
+              <div class="text-[var(--muted-foreground)]">Dari <span class="font-mono">${a1}x − 1 = ${m1}k ⇒ x = (${m1}k + 1) / ${a1}</span>:</div>
+              <div class="font-mono space-y-0.5">${kSteps.map((s) => `<div>${s}</div>`).join('')}</div>
+              <div>⇒ <span class="font-mono">${a1}⁻¹ ≡ ${mathMod((m1 * foundK + 1) / a1, m1)} (mod ${m1})</span>.</div>
+            </div>`;
+        } else {
+          const checks = [];
+          const limit = Math.min(m1, 20);
+          for (let x = 0; x < limit; x++) {
+            const val = (a1 * x) % m1;
+            checks.push(`${a1}·${x} ≡ ${val}${val === 1 ? ' ✓' : ''}`);
+          }
+          invMethodHTML = `
+            <div class="space-y-1">
+              <div class="font-semibold">Cari invers ${a1}⁻¹ mod ${m1} dengan Brute-Force:</div>
+              <div class="font-mono text-[var(--muted-foreground)] flex flex-wrap gap-x-3 gap-y-0.5">${checks.map((s) => `<span class="${s.includes('✓') ? 'text-[var(--success)] font-bold' : ''}">${s}</span>`).join('')}${m1 > 20 ? '<span>…</span>' : ''}</div>
+              <div>⇒ <span class="font-mono">${a1}⁻¹ ≡ <strong>${inv} (mod ${m1})</strong></span>.</div>
+            </div>`;
+        }
+
+        const verifyLines = sols.slice(0, 6).map((x) => {
+          const lhs = a * x + c;
+          return `<div>${a}·${x}${c ? (c > 0 ? `+${c}` : `${c}`) : ''} = ${lhs} ≡ ${mathMod(lhs, m)} (mod ${m}) ✓</div>`;
+        }).join('');
+
+        out.innerHTML = `
+          <div class="p-4 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+              <div class="text-sm font-semibold">Solusi untuk ${eqLabel}</div>
+              <div class="font-mono font-bold text-[var(--success)]">${sols.length === 1 ? `x ≡ ${sols[0]} (mod ${m})` : `${sols.length} solusi: x ≡ ${sols.slice(0, 8).join(', ')}${sols.length > 8 ? ', …' : ''} (mod ${m})`}</div>
+            </div>
+            ${simplifyNote}
+            <div><strong>Langkah 1 · Cek FPB:</strong> <span class="font-mono">d = gcd(${aMod}, ${m}) = <strong>${d}</strong></span>. Karena <span class="math">${d} ∣ ${rhsMod}</span>, terdapat tepat <strong>${d}</strong> solusi tak kongruen modulo ${m}.</div>
+            ${d > 1 ? `<div><strong>Langkah 2 · Bagi semua dengan d = ${d}:</strong> <span class="font-mono">${aMod}x ≡ ${rhsMod} (mod ${m})</span> disederhanakan menjadi <span class="font-mono font-semibold">${a1}x ≡ ${b1} (mod ${m1})</span>.</div>` : ''}
+            ${invMethodHTML}
+            <div><strong>Langkah ${d > 1 ? '4' : '3'} · Kalikan kedua ruas dengan invers (${inv}):</strong> <span class="font-mono">x ≡ ${inv} · ${b1} = ${inv * b1} ≡ <strong>${x0} (mod ${m1})</strong></span>.</div>
+            ${d > 1 ? `<div><strong>Angkat kembali ke modulo ${m}:</strong> tambah kelipatan <span class="font-mono">m/d = ${m1}</span> sebanyak ${d} kali ⇒ <span class="font-mono font-semibold">x ≡ ${sols.slice(0, 10).join(', ')}${sols.length > 10 ? ', …' : ''} (mod ${m})</span>.</div>` : ''}
+            <div class="pt-2 border-t border-[var(--card-border)] font-mono text-[var(--muted-foreground)]">
+              <div class="font-sans font-semibold text-[var(--foreground)] mb-0.5">Verifikasi Jawaban:</div>
+              ${verifyLines}${sols.length > 6 ? '<div>…</div>' : ''}
+            </div>
+          </div>`;
+      }
+      ['cg-a', 'cg-c', 'cg-b', 'cg-m', 'cg-method'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', renderCongruence);
+        document.getElementById(id).addEventListener('change', renderCongruence);
+      });
+      document.querySelectorAll('.cong-preset').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.getElementById('cg-a').value = b.getAttribute('data-a');
+          document.getElementById('cg-c').value = b.getAttribute('data-c');
+          document.getElementById('cg-b').value = b.getAttribute('data-b');
+          document.getElementById('cg-m').value = b.getAttribute('data-m');
+          renderCongruence();
+        });
+      });
+
+      // ---------- Tool 7: Interactive Quiz ----------
+      const QUIZ = [
+        {
+          part: 'part1', topic: 'Keterbagian',
+          q: 'Manakah pernyataan yang BENAR mengenai relasi keterbagian (∣)?',
+          opts: ['8 ∣ −4', '4 ∣ 0', '3 ∣ 91', 'Relasi ∣ bersifat simetris'],
+          ans: 1,
+          exp: '4 ∣ 0 benar karena terdapat k = 0 ∈ ℤ sehingga 0 = 4 · 0. Sedangkan 8 ∤ −4 (−4/8 bukan bulat), 3 ∤ 91 (91/3 = 30⅓), dan ∣ tidak simetris (2∣4 tapi 4∤2).'
+        },
+        {
+          part: 'part1', topic: 'Teorema Pembagian',
+          q: 'Berapakah nilai dari (−11 div 3) dan (−11 mod 3) menurut definisi matematika?',
+          opts: ['−3 dan −2', '−4 dan 1', '−3 dan 1', '−4 dan 2'],
+          ans: 1,
+          exp: 'Sisa r wajib non-negatif (0 ≤ r < 3). Karena −11 = 3·(−4) + 1 dengan 0 ≤ 1 < 3, maka −11 div 3 = −4 dan −11 mod 3 = 1.'
+        },
+        {
+          part: 'part1', topic: 'Bilangan Prima',
+          q: 'Untuk menguji apakah 101 bilangan prima menggunakan Algoritma Kedua, bilangan prima mana saja yang cukup diuji?',
+          opts: ['2, 3, 5, 7', '2, 3, 5, 7, 11', '2 sampai 50', '2 sampai 100'],
+          ans: 0,
+          exp: 'Karena ⌊√101⌋ = 10, cukup periksa bilangan prima ≤ 10, yaitu 2, 3, 5, dan 7. Keempatnya tidak habis membagi 101, sehingga 101 prima.'
+        },
+        {
+          part: 'part1', topic: 'Basis Bilangan',
+          q: 'Representasi desimal (basis 10) dari bilangan oktal (7016)₈ adalah …',
+          opts: ['3590', '3598', '3602', '3584'],
+          ans: 1,
+          exp: '7·8³ + 0·8² + 1·8¹ + 6·8⁰ = 7·512 + 0 + 8 + 6 = 3584 + 14 = 3598.'
+        },
+        {
+          part: 'part1', topic: 'Basis Bilangan',
+          q: 'Representasi biner dari bilangan desimal 241 adalah …',
+          opts: ['(1110 0001)₂', '(1111 0001)₂', '(1111 0011)₂', '(1101 1001)₂'],
+          ans: 1,
+          exp: '241 = 128 + 64 + 32 + 16 + 1 = 2⁷+2⁶+2⁵+2⁴+2⁰ = (1111 0001)₂.'
+        },
+        {
+          part: 'part2', topic: 'Relatif Prima',
+          q: 'Kelompok bilangan manakah yang relatif prima sepasang-sepasang (pairwise relatively prime)?',
+          opts: ['10, 19, 24', '10, 17, 21', '6, 10, 15', '12, 18, 25'],
+          ans: 1,
+          exp: 'Pada 10, 17, 21: gcd(10,17)=1, gcd(10,21)=1, gcd(17,21)=1. Pada 10, 19, 24 gagal karena gcd(10,24)=2.'
+        },
+        {
+          part: 'part2', topic: 'Algoritma Euclid',
+          q: 'Berdasarkan Algoritma Euclid, nilai gcd(414, 662) adalah …',
+          opts: ['1', '2', '4', '14'],
+          ans: 1,
+          exp: '662 = 414·1 + 248; 414 = 248·1 + 166; 248 = 166·1 + 82; 166 = 82·2 + 2; 82 = 2·41 + 0. Sisa tak nol terakhir = 2.'
+        },
+        {
+          part: 'part2', topic: 'Teorema Bézout',
+          q: 'Dengan substitusi balik, gcd(252, 198) = 18 dapat dinyatakan sebagai …',
+          opts: ['4·252 − 5·198', '3·252 − 4·198', '5·252 − 4·198', '−4·252 + 5·198'],
+          ans: 0,
+          exp: '4·252 − 5·198 = 1008 − 990 = 18. (Bentuk −4·252 + 5·198 bernilai −18.)'
+        },
+        {
+          part: 'part2', topic: 'Invers Modulo',
+          q: 'Invers perkalian dari 7 dalam modulo 17 (yaitu 7⁻¹ mod 17) adalah …',
+          opts: ['3', '5', '12', 'Tidak ada'],
+          ans: 1,
+          exp: 'gcd(7,17) = 1 sehingga invers ada. Uji atau Euclid: 7 · 5 = 35 = 2·17 + 1 ≡ 1 (mod 17). Jadi 7⁻¹ ≡ 5 (mod 17).'
+        },
+        {
+          part: 'part2', topic: 'Kongruensi Linier',
+          q: 'Solusi lengkap dari kongruensi linier 12x ≡ 3 (mod 15) dalam modulo 15 adalah …',
+          opts: ['x ≡ 4 (mod 15)', 'x ≡ 4, 9, 14 (mod 15)', 'x ≡ 1, 6, 11 (mod 15)', 'Tidak ada solusi'],
+          ans: 1,
+          exp: 'd = gcd(12,15) = 3 membagi 3, sehingga ada 3 solusi mod 15. Bagi semua dengan 3: 4x ≡ 1 (mod 5) ⇒ x ≡ 4 (mod 5). Dalam mod 15 menjadi x ≡ 4, 9, 14 (mod 15).'
+        }
+      ];
+
+      let quizAnswers = {};
+      function renderQuiz() {
+        const filter = document.getElementById('quiz-filter').value;
+        const items = QUIZ.map((q, idx) => ({ ...q, idx })).filter((q) => filter === 'all' || q.part === filter);
+        const list = document.getElementById('quiz-list');
+
+        let answeredCount = 0, correctCount = 0;
+        items.forEach((q) => {
+          if (quizAnswers[q.idx] !== undefined) {
+            answeredCount++;
+            if (quizAnswers[q.idx] === q.ans) correctCount++;
+          }
+        });
+        document.getElementById('quiz-score').textContent = `Skor: ${correctCount} / ${answeredCount} dijawab (${items.length} soal)`;
+
+        list.innerHTML = items.map((q, displayIdx) => {
+          const picked = quizAnswers[q.idx];
+          const isAnswered = picked !== undefined;
+          const isRight = picked === q.ans;
+          return `
+            <div class="p-4 sm:p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="text-sm font-medium leading-snug"><span class="font-mono text-[var(--muted-foreground)] mr-1.5">${displayIdx + 1}.</span>${q.q}</div>
+                <span class="text-xs px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)] shrink-0">${q.topic}</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${q.opts.map((opt, oi) => {
+                  let cls = 'border-[var(--border)] bg-[var(--content)] hover:bg-[var(--accent)]';
+                  if (isAnswered) {
+                    if (oi === q.ans) cls = 'border-[var(--success)] bg-[var(--content)] text-[var(--success)] font-semibold';
+                    else if (oi === picked) cls = 'border-[var(--error)] bg-[var(--content)] text-[var(--error)] font-semibold';
+                    else cls = 'border-[var(--card-border)] bg-[var(--content)] text-[var(--muted-foreground)] opacity-75';
+                  }
+                  return `<button type="button" data-qid="${q.idx}" data-oi="${oi}"
+                    class="quiz-opt px-3.5 py-2.5 rounded-lg border text-left text-xs transition-colors ${cls}">
+                    <span class="font-mono mr-1.5">${String.fromCharCode(65 + oi)}.</span>${opt}
+                  </button>`;
+                }).join('')}
+              </div>
+              ${isAnswered ? `
+                <div class="p-3 rounded-lg bg-[var(--content)] border-l-4 ${isRight ? 'border-[var(--success)]' : 'border-[var(--error)]'} text-xs leading-relaxed">
+                  <strong class="${isRight ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${isRight ? 'Benar!' : 'Kurang tepat.'}</strong> ${q.exp}
+                </div>` : ''}
+            </div>`;
+        }).join('');
+
+        list.querySelectorAll('.quiz-opt').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const qid = parseInt(btn.getAttribute('data-qid'), 10);
+            const oi = parseInt(btn.getAttribute('data-oi'), 10);
+            if (quizAnswers[qid] !== undefined) return;
+            quizAnswers[qid] = oi;
+            renderQuiz();
+          });
+        });
+      }
+      document.getElementById('quiz-filter').addEventListener('change', renderQuiz);
+      document.getElementById('quiz-reset').addEventListener('click', () => { quizAnswers = {}; renderQuiz(); });
+
+      // ---------- Initialize Everything ----------
+      renderNavs();
+      renderDivMod();
+      renderPrime();
+      runPrimeRange();
+      renderBase();
+      renderEuclid();
+      renderZm();
+      renderCongruence();
+      renderQuiz();
+    })();
+  </script>
+</body>
+</html>
+
